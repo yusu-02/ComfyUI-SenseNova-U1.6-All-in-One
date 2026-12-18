@@ -1,0 +1,7103 @@
+{
+  "id": "812a1bda-a3b9-47c4-93bc-3f9d31da5ca8",
+  "revision": 0,
+  "last_node_id": 141,
+  "last_link_id": 236,
+  "nodes": [
+    {
+      "id": 1,
+      "type": "CheckpointLoaderSimple",
+      "pos": [
+        20.197595066950925,
+        51.56333075977838
+      ],
+      "size": [
+        495,
+        125
+      ],
+      "flags": {},
+      "order": 0,
+      "mode": 0,
+      "properties": {
+        "Node name for S&R": "CheckpointLoaderSimple",
+        "models": [
+          {
+            "name": "sensenova_u1.6_8b_mot_bf16.safetensors",
+            "directory": "checkpoints",
+            "url": "https://huggingface.co/Comfy-Org/SenseNova-U1/resolve/main/checkpoints/sensenova_u1.6_8b_mot_bf16.safetensors"
+          }
+        ],
+        "widget_ue_connectable": {}
+      },
+      "inputs": [
+        {
+          "label": "ckpt_name",
+          "name": "ckpt_name",
+          "type": "COMBO",
+          "widget": {
+            "name": "ckpt_name"
+          },
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "label": "MODEL",
+          "name": "MODEL",
+          "type": "MODEL",
+          "slot_index": 0,
+          "links": [
+            1,
+            2
+          ]
+        },
+        {
+          "label": "CLIP",
+          "name": "CLIP",
+          "type": "CLIP",
+          "slot_index": 1,
+          "links": [
+            18,
+            20,
+            82,
+            84,
+            91,
+            165,
+            187,
+            204,
+            226
+          ]
+        },
+        {
+          "label": "VAE",
+          "name": "VAE",
+          "type": "VAE",
+          "slot_index": 2,
+          "links": [
+            31,
+            101
+          ]
+        }
+      ],
+      "widgets_values": [
+        "sensenova_u1.6_8b_mot_bf16.safetensors"
+      ],
+      "widgets_values_named": {
+        "ckpt_name": "sensenova_u1.6_8b_mot_bf16.safetensors"
+      },
+      "color": "#223",
+      "bgcolor": "#335"
+    },
+    {
+      "id": 2,
+      "type": "LoraLoaderModelOnly",
+      "pos": [
+        17.167734708211,
+        220.19616455819585
+      ],
+      "size": [
+        495,
+        95
+      ],
+      "flags": {},
+      "order": 26,
+      "mode": 0,
+      "properties": {
+        "Node name for S&R": "LoraLoaderModelOnly",
+        "models": [
+          {
+            "name": "sensenova_u1.6_8b_mot_8step_lora_bf16.safetensors",
+            "directory": "loras",
+            "url": "https://huggingface.co/Comfy-Org/SenseNova-U1/resolve/main/loras/sensenova_u1.6_8b_mot_8step_lora_bf16.safetensors"
+          }
+        ],
+        "widget_ue_connectable": {}
+      },
+      "inputs": [
+        {
+          "label": "model",
+          "name": "model",
+          "type": "MODEL",
+          "link": 1
+        },
+        {
+          "label": "lora_name",
+          "name": "lora_name",
+          "type": "COMBO",
+          "widget": {
+            "name": "lora_name"
+          },
+          "link": null
+        },
+        {
+          "label": "strength_model",
+          "name": "strength_model",
+          "type": "FLOAT",
+          "widget": {
+            "name": "strength_model"
+          },
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "label": "MODEL",
+          "name": "MODEL",
+          "type": "MODEL",
+          "slot_index": 0,
+          "links": [
+            3
+          ]
+        }
+      ],
+      "widgets_values": [
+        "sensenova_u1.6_8b_mot_8step_lora_bf16.safetensors",
+        1
+      ],
+      "widgets_values_named": {
+        "lora_name": "sensenova_u1.6_8b_mot_8step_lora_bf16.safetensors",
+        "strength_model": 1
+      }
+    },
+    {
+      "id": 3,
+      "type": "PrimitiveBoolean",
+      "pos": [
+        578.8890510765033,
+        70
+      ],
+      "size": [
+        263.27109375,
+        85
+      ],
+      "flags": {},
+      "order": 1,
+      "mode": 0,
+      "properties": {
+        "Node name for S&R": "PrimitiveBoolean",
+        "widget_ue_connectable": {}
+      },
+      "inputs": [
+        {
+          "label": "value",
+          "name": "value",
+          "type": "BOOLEAN",
+          "widget": {
+            "name": "value"
+          },
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "label": "BOOLEAN",
+          "name": "BOOLEAN",
+          "type": "BOOLEAN",
+          "slot_index": 0,
+          "links": [
+            4,
+            7,
+            10
+          ]
+        }
+      ],
+      "title": "Turbo 加速 | false=原版 / true=8步",
+      "widgets_values": [
+        false
+      ],
+      "widgets_values_named": {
+        "value": false
+      }
+    },
+    {
+      "id": 4,
+      "type": "ComfySwitchNode",
+      "pos": [
+        852.9128619746073,
+        62.5
+      ],
+      "size": [
+        235,
+        105
+      ],
+      "flags": {},
+      "order": 35,
+      "mode": 0,
+      "properties": {
+        "Node name for S&R": "ComfySwitchNode",
+        "widget_ue_connectable": {
+          "switch": true
+        }
+      },
+      "inputs": [
+        {
+          "label": "switch",
+          "name": "switch",
+          "type": "BOOLEAN",
+          "widget": {
+            "name": "switch"
+          },
+          "link": 4
+        },
+        {
+          "label": "on_false",
+          "name": "on_false",
+          "shape": 7,
+          "type": "MODEL",
+          "link": 2
+        },
+        {
+          "label": "on_true",
+          "name": "on_true",
+          "shape": 7,
+          "type": "MODEL",
+          "link": 3
+        }
+      ],
+      "outputs": [
+        {
+          "label": "output",
+          "name": "output",
+          "type": "*",
+          "slot_index": 0,
+          "links": [
+            23,
+            93,
+            170,
+            209
+          ]
+        }
+      ],
+      "widgets_values": [
+        false
+      ],
+      "widgets_values_named": {
+        "switch": false
+      }
+    },
+    {
+      "id": 5,
+      "type": "PrimitiveInt",
+      "pos": [
+        590,
+        191.31996617580992
+      ],
+      "size": [
+        230,
+        85
+      ],
+      "flags": {},
+      "order": 2,
+      "mode": 0,
+      "properties": {
+        "Node name for S&R": "PrimitiveInt",
+        "widget_ue_connectable": {}
+      },
+      "inputs": [
+        {
+          "label": "value",
+          "name": "value",
+          "type": "INT",
+          "widget": {
+            "name": "value"
+          },
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "label": "INT",
+          "name": "INT",
+          "type": "INT",
+          "slot_index": 0,
+          "links": [
+            5
+          ]
+        }
+      ],
+      "title": "原版采样步数",
+      "widgets_values": [
+        35,
+        "fixed"
+      ],
+      "widgets_values_named": {
+        "value": 35,
+        "control_after_generate": "fixed"
+      }
+    },
+    {
+      "id": 6,
+      "type": "PrimitiveInt",
+      "pos": [
+        590,
+        312.6399323516198
+      ],
+      "size": [
+        230,
+        85
+      ],
+      "flags": {},
+      "order": 3,
+      "mode": 0,
+      "properties": {
+        "Node name for S&R": "PrimitiveInt",
+        "widget_ue_connectable": {}
+      },
+      "inputs": [
+        {
+          "label": "value",
+          "name": "value",
+          "type": "INT",
+          "widget": {
+            "name": "value"
+          },
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "label": "INT",
+          "name": "INT",
+          "type": "INT",
+          "slot_index": 0,
+          "links": [
+            6
+          ]
+        }
+      ],
+      "title": "Turbo 采样步数",
+      "widgets_values": [
+        8,
+        "fixed"
+      ],
+      "widgets_values_named": {
+        "value": 8,
+        "control_after_generate": "fixed"
+      }
+    },
+    {
+      "id": 7,
+      "type": "ComfySwitchNode",
+      "pos": [
+        847.8283561116875,
+        225.59651375844973
+      ],
+      "size": [
+        235,
+        105
+      ],
+      "flags": {},
+      "order": 31,
+      "mode": 0,
+      "properties": {
+        "Node name for S&R": "ComfySwitchNode",
+        "widget_ue_connectable": {
+          "switch": true
+        }
+      },
+      "inputs": [
+        {
+          "label": "switch",
+          "name": "switch",
+          "type": "BOOLEAN",
+          "widget": {
+            "name": "switch"
+          },
+          "link": 7
+        },
+        {
+          "label": "on_false",
+          "name": "on_false",
+          "shape": 7,
+          "type": "INT",
+          "link": 5
+        },
+        {
+          "label": "on_true",
+          "name": "on_true",
+          "shape": 7,
+          "type": "INT",
+          "link": 6
+        }
+      ],
+      "outputs": [
+        {
+          "label": "output",
+          "name": "output",
+          "type": "*",
+          "slot_index": 0,
+          "links": [
+            28,
+            98,
+            175,
+            214
+          ]
+        }
+      ],
+      "widgets_values": [
+        false
+      ],
+      "widgets_values_named": {
+        "switch": false
+      }
+    },
+    {
+      "id": 8,
+      "type": "PrimitiveFloat",
+      "pos": [
+        1100,
+        55
+      ],
+      "size": [
+        234.44792027677704,
+        58
+      ],
+      "flags": {},
+      "order": 4,
+      "mode": 0,
+      "properties": {
+        "Node name for S&R": "PrimitiveFloat",
+        "widget_ue_connectable": {}
+      },
+      "inputs": [
+        {
+          "label": "value",
+          "name": "value",
+          "type": "FLOAT",
+          "widget": {
+            "name": "value"
+          },
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "label": "FLOAT",
+          "name": "FLOAT",
+          "type": "FLOAT",
+          "slot_index": 0,
+          "links": [
+            8
+          ]
+        }
+      ],
+      "title": "原版 CFG",
+      "widgets_values": [
+        3.5
+      ],
+      "widgets_values_named": {
+        "value": 3.5
+      }
+    },
+    {
+      "id": 9,
+      "type": "PrimitiveFloat",
+      "pos": [
+        1098.6655791227113,
+        145.0915661936755
+      ],
+      "size": [
+        235.33753419496907,
+        58
+      ],
+      "flags": {},
+      "order": 5,
+      "mode": 0,
+      "properties": {
+        "Node name for S&R": "PrimitiveFloat",
+        "widget_ue_connectable": {}
+      },
+      "inputs": [
+        {
+          "label": "value",
+          "name": "value",
+          "type": "FLOAT",
+          "widget": {
+            "name": "value"
+          },
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "label": "FLOAT",
+          "name": "FLOAT",
+          "type": "FLOAT",
+          "slot_index": 0,
+          "links": [
+            9
+          ]
+        }
+      ],
+      "title": "Turbo CFG",
+      "widgets_values": [
+        1
+      ],
+      "widgets_values_named": {
+        "value": 1
+      }
+    },
+    {
+      "id": 10,
+      "type": "ComfySwitchNode",
+      "pos": [
+        1355,
+        105
+      ],
+      "size": [
+        235,
+        105
+      ],
+      "flags": {},
+      "order": 32,
+      "mode": 0,
+      "properties": {
+        "Node name for S&R": "ComfySwitchNode",
+        "widget_ue_connectable": {
+          "switch": true
+        }
+      },
+      "inputs": [
+        {
+          "label": "switch",
+          "name": "switch",
+          "type": "BOOLEAN",
+          "widget": {
+            "name": "switch"
+          },
+          "link": 10
+        },
+        {
+          "label": "on_false",
+          "name": "on_false",
+          "shape": 7,
+          "type": "FLOAT",
+          "link": 8
+        },
+        {
+          "label": "on_true",
+          "name": "on_true",
+          "shape": 7,
+          "type": "FLOAT",
+          "link": 9
+        }
+      ],
+      "outputs": [
+        {
+          "label": "output",
+          "name": "output",
+          "type": "*",
+          "slot_index": 0,
+          "links": [
+            29,
+            99,
+            176,
+            215
+          ]
+        }
+      ],
+      "widgets_values": [
+        false
+      ],
+      "widgets_values_named": {
+        "switch": false
+      }
+    },
+    {
+      "id": 12,
+      "type": "MarkdownNote",
+      "pos": [
+        2310,
+        55
+      ],
+      "size": [
+        720,
+        345
+      ],
+      "flags": {},
+      "order": 6,
+      "mode": 0,
+      "properties": {
+        "widget_ue_connectable": {},
+        "Node name for S&R": "MarkdownNote"
+      },
+      "inputs": [],
+      "outputs": [],
+      "widgets_values": [
+        "# SenseNova-U1.6 | BF16 + Turbo + 原生自修正\n\n**红色总控：** MODE_01 文生图 / MODE_02 图像编辑，二选一。模型加载、Turbo 和画幅共享，不被总控静音。\n\n**原生自修正：** 各模式有独立 Boolean。true = 官方循环路径；false = 原有单次采样路径。Start Loop 默认最多 5 次迭代（含首轮），不保证每轮都生成新图。\n\n**Turbo：** 当前默认 false，原版 35 步 / CFG 3.5；true = 官方 8-step LoRA，8 步 / CFG 1。\n\n**编辑：** 上传参考图 1；其余图按需连接。尺寸默认随处理后的图 1，自定义时使用共享 Resolution Selector。\n\n保留用户原始提示词及尺寸配置，不加入 PE 或外置大模型。跨区域共享线隐藏，循环区连线可见。\n\n[模型](https://huggingface.co/Comfy-Org/SenseNova-U1) · [官方模板](https://github.com/Comfy-Org/workflow_templates) · [rgthree](https://github.com/rgthree/rgthree-comfy)"
+      ],
+      "widgets_values_named": {
+        "text": "# SenseNova-U1.6 | BF16 + Turbo + 原生自修正\n\n**红色总控：** MODE_01 文生图 / MODE_02 图像编辑，二选一。模型加载、Turbo 和画幅共享，不被总控静音。\n\n**原生自修正：** 各模式有独立 Boolean。true = 官方循环路径；false = 原有单次采样路径。Start Loop 默认最多 5 次迭代（含首轮），不保证每轮都生成新图。\n\n**Turbo：** 当前默认 false，原版 35 步 / CFG 3.5；true = 官方 8-step LoRA，8 步 / CFG 1。\n\n**编辑：** 上传参考图 1；其余图按需连接。尺寸默认随处理后的图 1，自定义时使用共享 Resolution Selector。\n\n保留用户原始提示词及尺寸配置，不加入 PE 或外置大模型。跨区域共享线隐藏，循环区连线可见。\n\n[模型](https://huggingface.co/Comfy-Org/SenseNova-U1) · [官方模板](https://github.com/Comfy-Org/workflow_templates) · [rgthree](https://github.com/rgthree/rgthree-comfy)"
+      },
+      "color": "#432",
+      "bgcolor": "#653"
+    },
+    {
+      "id": 20,
+      "type": "CLIPTextEncode",
+      "pos": [
+        25,
+        530
+      ],
+      "size": [
+        470,
+        210
+      ],
+      "flags": {},
+      "order": 27,
+      "mode": 0,
+      "properties": {
+        "Node name for S&R": "CLIPTextEncode",
+        "widget_ue_connectable": {}
+      },
+      "inputs": [
+        {
+          "label": "text",
+          "name": "text",
+          "type": "STRING",
+          "widget": {
+            "name": "text"
+          },
+          "link": null
+        },
+        {
+          "label": "clip",
+          "name": "clip",
+          "type": "CLIP",
+          "link": 18
+        }
+      ],
+      "outputs": [
+        {
+          "label": "CONDITIONING",
+          "name": "CONDITIONING",
+          "type": "CONDITIONING",
+          "slot_index": 0,
+          "links": [
+            24,
+            153
+          ]
+        }
+      ],
+      "title": "文生图 | 正向提示词",
+      "widgets_values": [
+        "生成一张极其复杂、具有成熟国际院线电影发行水准的原创科幻悬疑电影终极海报，电影名称为《第十三秒》，英文名称为“THE THIRTEENTH SECOND”。\n\n这是一张真正完成图像与文字设计的电影发行海报，而不是单纯的电影剧照、概念艺术、人物写真或没有文字的视觉底图。画面必须包含大量清晰、准确、具有专业字体设计与信息层级的中英文文字，包括电影名称、宣传标语、主演姓名、故事简介、机密档案、时间记录、导演署名、演职员名单、上映日期、制片信息及版权声明。\n\n【01 — 核心叙事与视觉意图】\n\n故事发生于虚构的2086年。人类建立了一座能够记录全球时间变化的地下时间档案中心。然而，在一次例行观测中，研究人员发现世界历史中有十三秒被彻底删除。\n\n所有时钟、监控设备、数字记录与人类记忆都跨过了这十三秒。唯一记得异常发生的，是一位负责维护时间档案的女性研究员。\n\n她从一段不存在的记录中，听见了来自明天的自己的声音。\n\n海报表现她独自站在巨大时间观测装置前，发现时间缺口的关键瞬间。\n\n视觉主题为时间、记忆、存在、孤独、制度秩序与未知真相。通过人物与巨型工业装置之间的尺度反差建立心理压迫感，而不是依靠爆炸、追逐或廉价科幻特效。\n\n【02 — 主体人物与原创角色设计】\n\n画面中央只有一位约32岁的原创东亚女性研究员。\n\n她具有略长的椭圆形脸部轮廓，自然平直的眉毛，冷静而略显疲惫的眼神，深黑色齐下巴短发，发丝带有少量自然凌乱感。面部不过度精致，不使用网红式妆容，保留真实成年人骨相、自然皮肤纹理、眼下微弱阴影及克制的局部反光。\n\n身穿深石墨灰色未来工业研究制服，外套采用厚实哑光技术织物，具有立领、隐藏式门襟、简洁的结构缝线和自然的衣料褶皱。\n\n右手握着一枚小型银灰色数据记录器，左手自然垂落。身体略微侧向右方，头部转向巨大时间装置，面部呈现四分之三侧面。\n\n她没有夸张惊恐表情，没有英雄式战斗姿势。嘴唇轻微抿紧，肩膀保持自然但略有紧张感，视线停留在时间装置唯一缺失的扇区。\n\n人物所表现的是发现不可解释事实后的沉默与迟疑。\n\n【03 — 世界观与场景美术】\n\n场景位于未来城市地下深处的巨型时间档案中心。\n\n空间具有严谨的工业建筑逻辑，由深灰混凝土墙面、垂直钢梁、环形机械观测装置、金属检修平台、远处走廊、嵌入式照明系统及有限的数据传输管线构成。\n\n画面中央背景是一座直径约二十米的巨大圆形时间观测装置。\n\n装置由多层同心金属圆环构成，具有真实的工程结构、机械接缝、固定螺栓、环形支撑件、细微刻度和受控的内部照明。\n\n最内侧圆环存在一个清晰的缺失扇区，成为整张海报最重要的视觉隐喻，象征被删除的十三秒。\n\n仅在缺口边缘出现一小段暗橙色警示光。\n\n其余机械结构保持严格的秩序，不添加随机生长的机械部件、无意义的电子线路、漂浮齿轮或杂乱全息界面。\n\n远处建筑结构向中央消失点收束，冷灰色空气介质形成自然纵深。装置与地面的连接结构明确，具有可信的体量与重量。\n\n【04 — 海报构图与空间工程】\n\n采用2:3竖版院线电影海报构图，四周保留约5%至6%的安全边距。\n\n整体使用中轴几何秩序、单点透视、圆形母题、局部非对称破格及分层遮挡结构。\n\n巨大时间圆环位于画面上半部分中央，圆心大约处于画面高度的34%位置，外轮廓占据画面约65%的宽度。\n\n女性研究员位于中轴略偏右的位置，人物完整可辨的轮廓主要分布在画面高度35%至62%之间。\n\n她的身体与巨大装置形成明显的尺度对照。\n\n前景为少量深色金属平台边缘与地面结构，具有有限的冷色反射。\n\n中景为女性研究员及手中的记录器。\n\n后景为巨大环形装置、垂直建筑结构和逐渐减弱的工业空间。\n\n顶部保留相对连续的深色空间，用于制片信息、主演姓名与宣传标语。\n\n画面左右两侧设置低对比、低纹理的深色文字阅读区，分别容纳时间档案和故事简介。\n\n画面下方的深色区域用于巨大电影标题、英文片名、上映日期与密集演职员名单。\n\n文字与图像使用统一网格系统，具有清晰的区域边界。所有文字必须避开人物眼睛、关键面部结构及圆环的缺失扇区。\n\n【05 — 摄影机位与电影光学】\n\n使用略低于成年人视线高度的自然广角观察视点，具有适度的建筑纵深感。\n\n摄影构图以环境中远景为基础，强调主体、机械装置与巨大空间之间的真实比例。\n\n作为原创摄影设计，可参考全画幅等效35mm视角的空间表现。\n\n人物面部、制服轮廓以及附近机械结构保持清楚，远处建筑因空气透视逐渐降低对比度。\n\n不使用过度浅景深，不将工业空间虚化为无法辨认的散景。\n\n具有精细的电影胶片成像性格，暗部层次完整，亮部柔和过渡，局部高亮金属边缘呈现非常轻微的光晕。\n\n保留细腻、均匀且克制的胶片颗粒，不添加大面积粗糙噪点。\n\n【06 — 电影级光线设计】\n\n主光来自环形装置内部的冷白色照明系统，形成范围明确的冷色受光区域。\n\n圆环光线照亮女性研究员的侧后方轮廓，并在肩部、发丝边缘及制服折线处产生有限高光。\n\n面部由前方金属平台的微弱冷灰反射提供间接补光，使侧脸结构保持可读。\n\n圆环缺失扇区附近的暗橙色警示灯只照亮相邻机械表面及少量空气介质，不污染整张人物面部。\n\n背景深处的嵌入式照明形成有规律的冷白色灯带，向消失点逐渐减弱。\n\n暗部保留金属粗糙度、混凝土微小纹理与建筑结构。\n\n光源位置明确，所有阴影、反射、材质高光均符合统一的场景光照逻辑。\n\n整体呈现低调曝光、选择性亮区、深暗空间与精确轮廓分离。\n\n【07 — 色彩脚本与材质控制】\n\n整体配色以深空黑、石墨灰、低饱和冷钢蓝及骨白色为主，暗橙色作为唯一高辨识度的暖色视觉锚点。\n\n深空黑与工业灰约占整体视觉色域的65%，冷钢蓝约占25%，骨白色文字与亮部约占8%，暗橙色强调元素约占2%。\n\n背景黑色具有丰富的低明度差异，不是完全没有细节的纯黑。\n\n机械装置表现为真实拉丝金属、氧化钢材、磨砂合金、细微机械加工痕迹及局部使用磨损。\n\n制服呈现哑光技术织物质感，与金属表面的狭窄高光形成材料对照。\n\n文字采用偏暖的骨白色，少量档案编号及警示标签采用信号橙。\n\n整体海报表面具有极轻微的高级哑光印刷纸张质感，但文字边缘依然锐利。\n\n不使用全局青橙滤镜，不使用大面积蓝紫霓虹，不采用塑料质感的廉价三维渲染。\n\n【08 — 专业海报字体与平面设计系统】\n\n采用国际电影发行海报、瑞士国际主义平面设计、未来主义档案编辑设计相结合的排版体系。\n\n建立六级字体层次：\n\n第一级为巨大的中文主片名，采用定制化超粗现代黑体，笔画具有精密切割感，字形稳定，字距经过细致调整，整体具有强烈建筑体量。\n\n第二级为英文片名，采用宽字距、窄体无衬线大写字母。\n\n第三级为宣传标语、上映日期与主演姓名，采用中等字重现代无衬线字体。\n\n第四级为故事简介、导演署名与档案小标题。\n\n第五级为技术档案、时间记录及制片信息，采用等宽字体，形成科学记录与机密文件的视觉语言。\n\n第六级为底部密集演职员名单与版权信息，使用真实电影海报常见的高度压缩窄体字。\n\n整个版面具有大量文字，但并非随机文字堆叠。\n\n所有文字遵循统一基线、栏宽、对齐关系、字距、行距与阅读顺序。\n\n允许使用极细的水平分隔线、十字定位符号、局部角标及简单几何边界，强化档案感，但不得侵占文字可读区域。\n\n以下指定文案均为海报实际需要呈现的文字，严格保留内容、数字、拼写和语言，不将提示词中的设计说明渲染到画面上。\n\n【09 — 顶部制片信息与演员姓名】\n\n画面顶部约5%至16%的区域，使用小号骨白色文字，水平居中排列。\n\n第一行：\n\n序时影业 × 暗室电影 联合呈现\n\n第二行：\n\nCHRONO PICTURES AND DARKROOM FILMS PRESENT\n\n下方使用三列等宽演员署名：\n\n林知微\nLIN ZHIWEI\n\n陈述\nCHEN SHU\n\n许怀川\nXU HUAICHUAN\n\n三位主演姓名采用中等字重中文黑体，英文姓名使用细窄的大写字母。\n\n演员姓名下方设置电影主宣传语：\n\n所有人都记得那一天，\n只有世界忘记了十三秒。\n\nEVERYONE REMEMBERS THAT DAY.\nONLY THE WORLD FORGOT THIRTEEN SECONDS.\n\n宣传标语具有明确的阅读层级，保持克制、冷静、精确的文字排列。\n\n【10 — 左侧时间机密档案文字区】\n\n在画面左侧约6%至25%的宽度范围内、画面高度28%至58%的区域，设置一组纵向排列的机密档案文字。\n\n左对齐，使用小号等宽字体及骨白色文字，档案标题和异常状态使用暗橙色。\n\n准确呈现以下文字：\n\n时间档案局\nTEMPORAL ARCHIVE\n\n绝密观测记录\nCLASSIFIED RECORD\n\n事件编号：TA-013\n观测日期：2086.11.13\n异常时刻：03:17:13\n缺失时长：00:00:13\n记录状态：无法恢复\n\nSIGNAL LOST\nMEMORY CORRUPTED\nTIME NOT FOUND\n\nARCHIVE NO. 000013\n\n异常等级：未知\n观测对象：全球时间轴\n\n禁止删除此记录\nDO NOT ERASE\n\n以细线、编号和不同字重组织档案信息，文字区与真实机械装置形成低干扰的视觉关系。\n\n【11 — 右侧故事简介与叙事文字区】\n\n在画面右侧约75%至94%的宽度范围内、画面高度28%至58%的区域，设置独立的纵向文字模块。\n\n采用清晰的小号中文无衬线字体，合理控制换行，不将文字挤压变形。\n\n完整呈现以下内容：\n\n关于消失的十三秒\n\n2086年11月13日，\n世界失去了十三秒。\n\n所有时钟继续运转，\n所有记忆保持完整，\n没有人察觉时间的断裂。\n\n直到一名档案研究员，\n在一段不存在的记录里，\n听见了来自明天的自己。\n\n如果时间可以被删除，\n那么存在是否也能被改写？\n\n下方增加英文叙事标语：\n\nWHAT IF TIME\nCOULD BE ERASED?\n\nWHAT IF YOU\nWERE NEVER HERE?\n\n右侧文案具有编辑设计式的阅读节奏，每个段落之间保持适当间距。\n\n【12 — 巨型中文电影标题设计】\n\n画面高度约64%至73%的区域，呈现极大尺寸的中文主片名：\n\n第十三秒\n\n四个汉字横向排列，占据画面约88%的宽度。\n\n采用厚重、冷峻、现代工业风格的定制黑体字形。\n\n字形结构端正，横竖笔画具有清晰几何秩序。部分笔画允许出现极小的结构切口，呼应时间缺失的概念，但绝不能破坏汉字的可辨识性。\n\n文字为骨白色，具有极其细微的印刷颗粒，不使用厚重立体浮雕、金属镀铬、发光描边或火焰特效。\n\n主标题是整张海报中面积最大的文字元素，具有极强的远距离识别能力。\n\n主标题下方准确呈现英文片名：\n\nTHE THIRTEENTH SECOND\n\n英文使用大写窄体无衬线字体，增加字母间距，整体宽度与中文主标题形成协调关系。\n\n【13 — 导演署名、类型与上映信息】\n\n在英文片名下方排列：\n\n顾远 导演作品\n\nA FILM BY GU YUAN\n\n科幻 / 悬疑 / 心理 / 剧情\n\nSCIENCE FICTION · MYSTERY · DRAMA\n\n下方设置极为清晰的上映日期：\n\n2027.11.13\n\n全球银幕同步开启\n\nONLY IN THEATERS\n\nTIME WILL NEVER BE THE SAME.\n\n上映日期采用较大的粗体等宽数字，信号橙色，作为下半部分唯一醒目的暖色信息。\n\n【14 — 底部密集电影演职员表】\n\n在画面高度84%至94%的区域设置经典电影海报式的密集演职员署名区，采用窄体无衬线字体和高度压缩的电影发行排版。\n\n中文演职员信息：\n\n序时影业 暗室电影 联合出品\n\n导演 顾远  编剧 沈言 顾远\n\n领衔主演 林知微 陈述 许怀川\n\n特别出演 周宁 陆深\n\n制片人 唐静  执行制片人 江屿\n\n摄影指导 宋白  美术指导 温禾\n\n剪辑指导 方序  原创音乐 陆闻\n\n声音设计 程默  视觉特效 林照\n\n服装设计 叶青  选角导演 周然\n\n英文演职员信息：\n\nCHRONO PICTURES PRESENTS\nA DARKROOM FILMS PRODUCTION\n\nA GU YUAN FILM\n\nLIN ZHIWEI · CHEN SHU · XU HU AICHUAN\n\nDIRECTED BY GU YUAN\nWRITTEN BY SHEN YAN AND GU YUAN\nPRODUCED BY TANG JING\n\nDIRECTOR OF PHOTOGRAPHY SONG BAI\nPRODUCTION DESIGN WEN HE\nEDITED BY FANG XU\nMUSIC BY LU WEN\nSOUND DESIGN CHENG MO\nVISUAL EFFECTS LIN ZHAO\n\n底部最小字号附加以下发行信息：\n\nCOLOR · 126 MIN · MANDARIN\n\n© 2027 CHRONO PICTURES.\nALL RIGHTS RESERVED.\n\nTHE FUTURE IS A MEMORY\nWE HAVE NOT EXPERIENCED YET.\n\n所有演职员文字以细密但有秩序的方式排列，不出现随意生成的乱码或无意义字母。\n\n【15 — 最终印刷与视觉完成度】\n\n最终输出必须是一张完整的平面电影海报正视图，无外部相框、无墙面展示、无画廊环境、无手持海报样机、无透视变形。\n\n整体具有成熟电影艺术指导、摄影指导、字体设计师及国际发行物料设计团队共同制作的完成度。\n\n通过巨大机械圆环、微小人物、缺失扇区、深色工业建筑、骨白色超大标题、信号橙日期以及大量密集但精确的中英文信息形成统一视觉系统。\n\n图像复杂而不混乱，文字密集而不拥挤，画面具有明确的第一视觉中心、第二视觉中心和第三阅读层级。\n\n远看能够辨识巨大电影标题与圆形主视觉；中距离能够阅读演员姓名、宣传语与上映日期；近看能够阅读故事简介、时间档案及密集演职员表。\n\n将电影摄影、叙事空间、工业场景美术、平面字体设计及真实印刷质感整合为一张具有收藏价值的原创科幻电影海报。"
+      ],
+      "widgets_values_named": {
+        "text": "生成一张极其复杂、具有成熟国际院线电影发行水准的原创科幻悬疑电影终极海报，电影名称为《第十三秒》，英文名称为“THE THIRTEENTH SECOND”。\n\n这是一张真正完成图像与文字设计的电影发行海报，而不是单纯的电影剧照、概念艺术、人物写真或没有文字的视觉底图。画面必须包含大量清晰、准确、具有专业字体设计与信息层级的中英文文字，包括电影名称、宣传标语、主演姓名、故事简介、机密档案、时间记录、导演署名、演职员名单、上映日期、制片信息及版权声明。\n\n【01 — 核心叙事与视觉意图】\n\n故事发生于虚构的2086年。人类建立了一座能够记录全球时间变化的地下时间档案中心。然而，在一次例行观测中，研究人员发现世界历史中有十三秒被彻底删除。\n\n所有时钟、监控设备、数字记录与人类记忆都跨过了这十三秒。唯一记得异常发生的，是一位负责维护时间档案的女性研究员。\n\n她从一段不存在的记录中，听见了来自明天的自己的声音。\n\n海报表现她独自站在巨大时间观测装置前，发现时间缺口的关键瞬间。\n\n视觉主题为时间、记忆、存在、孤独、制度秩序与未知真相。通过人物与巨型工业装置之间的尺度反差建立心理压迫感，而不是依靠爆炸、追逐或廉价科幻特效。\n\n【02 — 主体人物与原创角色设计】\n\n画面中央只有一位约32岁的原创东亚女性研究员。\n\n她具有略长的椭圆形脸部轮廓，自然平直的眉毛，冷静而略显疲惫的眼神，深黑色齐下巴短发，发丝带有少量自然凌乱感。面部不过度精致，不使用网红式妆容，保留真实成年人骨相、自然皮肤纹理、眼下微弱阴影及克制的局部反光。\n\n身穿深石墨灰色未来工业研究制服，外套采用厚实哑光技术织物，具有立领、隐藏式门襟、简洁的结构缝线和自然的衣料褶皱。\n\n右手握着一枚小型银灰色数据记录器，左手自然垂落。身体略微侧向右方，头部转向巨大时间装置，面部呈现四分之三侧面。\n\n她没有夸张惊恐表情，没有英雄式战斗姿势。嘴唇轻微抿紧，肩膀保持自然但略有紧张感，视线停留在时间装置唯一缺失的扇区。\n\n人物所表现的是发现不可解释事实后的沉默与迟疑。\n\n【03 — 世界观与场景美术】\n\n场景位于未来城市地下深处的巨型时间档案中心。\n\n空间具有严谨的工业建筑逻辑，由深灰混凝土墙面、垂直钢梁、环形机械观测装置、金属检修平台、远处走廊、嵌入式照明系统及有限的数据传输管线构成。\n\n画面中央背景是一座直径约二十米的巨大圆形时间观测装置。\n\n装置由多层同心金属圆环构成，具有真实的工程结构、机械接缝、固定螺栓、环形支撑件、细微刻度和受控的内部照明。\n\n最内侧圆环存在一个清晰的缺失扇区，成为整张海报最重要的视觉隐喻，象征被删除的十三秒。\n\n仅在缺口边缘出现一小段暗橙色警示光。\n\n其余机械结构保持严格的秩序，不添加随机生长的机械部件、无意义的电子线路、漂浮齿轮或杂乱全息界面。\n\n远处建筑结构向中央消失点收束，冷灰色空气介质形成自然纵深。装置与地面的连接结构明确，具有可信的体量与重量。\n\n【04 — 海报构图与空间工程】\n\n采用2:3竖版院线电影海报构图，四周保留约5%至6%的安全边距。\n\n整体使用中轴几何秩序、单点透视、圆形母题、局部非对称破格及分层遮挡结构。\n\n巨大时间圆环位于画面上半部分中央，圆心大约处于画面高度的34%位置，外轮廓占据画面约65%的宽度。\n\n女性研究员位于中轴略偏右的位置，人物完整可辨的轮廓主要分布在画面高度35%至62%之间。\n\n她的身体与巨大装置形成明显的尺度对照。\n\n前景为少量深色金属平台边缘与地面结构，具有有限的冷色反射。\n\n中景为女性研究员及手中的记录器。\n\n后景为巨大环形装置、垂直建筑结构和逐渐减弱的工业空间。\n\n顶部保留相对连续的深色空间，用于制片信息、主演姓名与宣传标语。\n\n画面左右两侧设置低对比、低纹理的深色文字阅读区，分别容纳时间档案和故事简介。\n\n画面下方的深色区域用于巨大电影标题、英文片名、上映日期与密集演职员名单。\n\n文字与图像使用统一网格系统，具有清晰的区域边界。所有文字必须避开人物眼睛、关键面部结构及圆环的缺失扇区。\n\n【05 — 摄影机位与电影光学】\n\n使用略低于成年人视线高度的自然广角观察视点，具有适度的建筑纵深感。\n\n摄影构图以环境中远景为基础，强调主体、机械装置与巨大空间之间的真实比例。\n\n作为原创摄影设计，可参考全画幅等效35mm视角的空间表现。\n\n人物面部、制服轮廓以及附近机械结构保持清楚，远处建筑因空气透视逐渐降低对比度。\n\n不使用过度浅景深，不将工业空间虚化为无法辨认的散景。\n\n具有精细的电影胶片成像性格，暗部层次完整，亮部柔和过渡，局部高亮金属边缘呈现非常轻微的光晕。\n\n保留细腻、均匀且克制的胶片颗粒，不添加大面积粗糙噪点。\n\n【06 — 电影级光线设计】\n\n主光来自环形装置内部的冷白色照明系统，形成范围明确的冷色受光区域。\n\n圆环光线照亮女性研究员的侧后方轮廓，并在肩部、发丝边缘及制服折线处产生有限高光。\n\n面部由前方金属平台的微弱冷灰反射提供间接补光，使侧脸结构保持可读。\n\n圆环缺失扇区附近的暗橙色警示灯只照亮相邻机械表面及少量空气介质，不污染整张人物面部。\n\n背景深处的嵌入式照明形成有规律的冷白色灯带，向消失点逐渐减弱。\n\n暗部保留金属粗糙度、混凝土微小纹理与建筑结构。\n\n光源位置明确，所有阴影、反射、材质高光均符合统一的场景光照逻辑。\n\n整体呈现低调曝光、选择性亮区、深暗空间与精确轮廓分离。\n\n【07 — 色彩脚本与材质控制】\n\n整体配色以深空黑、石墨灰、低饱和冷钢蓝及骨白色为主，暗橙色作为唯一高辨识度的暖色视觉锚点。\n\n深空黑与工业灰约占整体视觉色域的65%，冷钢蓝约占25%，骨白色文字与亮部约占8%，暗橙色强调元素约占2%。\n\n背景黑色具有丰富的低明度差异，不是完全没有细节的纯黑。\n\n机械装置表现为真实拉丝金属、氧化钢材、磨砂合金、细微机械加工痕迹及局部使用磨损。\n\n制服呈现哑光技术织物质感，与金属表面的狭窄高光形成材料对照。\n\n文字采用偏暖的骨白色，少量档案编号及警示标签采用信号橙。\n\n整体海报表面具有极轻微的高级哑光印刷纸张质感，但文字边缘依然锐利。\n\n不使用全局青橙滤镜，不使用大面积蓝紫霓虹，不采用塑料质感的廉价三维渲染。\n\n【08 — 专业海报字体与平面设计系统】\n\n采用国际电影发行海报、瑞士国际主义平面设计、未来主义档案编辑设计相结合的排版体系。\n\n建立六级字体层次：\n\n第一级为巨大的中文主片名，采用定制化超粗现代黑体，笔画具有精密切割感，字形稳定，字距经过细致调整，整体具有强烈建筑体量。\n\n第二级为英文片名，采用宽字距、窄体无衬线大写字母。\n\n第三级为宣传标语、上映日期与主演姓名，采用中等字重现代无衬线字体。\n\n第四级为故事简介、导演署名与档案小标题。\n\n第五级为技术档案、时间记录及制片信息，采用等宽字体，形成科学记录与机密文件的视觉语言。\n\n第六级为底部密集演职员名单与版权信息，使用真实电影海报常见的高度压缩窄体字。\n\n整个版面具有大量文字，但并非随机文字堆叠。\n\n所有文字遵循统一基线、栏宽、对齐关系、字距、行距与阅读顺序。\n\n允许使用极细的水平分隔线、十字定位符号、局部角标及简单几何边界，强化档案感，但不得侵占文字可读区域。\n\n以下指定文案均为海报实际需要呈现的文字，严格保留内容、数字、拼写和语言，不将提示词中的设计说明渲染到画面上。\n\n【09 — 顶部制片信息与演员姓名】\n\n画面顶部约5%至16%的区域，使用小号骨白色文字，水平居中排列。\n\n第一行：\n\n序时影业 × 暗室电影 联合呈现\n\n第二行：\n\nCHRONO PICTURES AND DARKROOM FILMS PRESENT\n\n下方使用三列等宽演员署名：\n\n林知微\nLIN ZHIWEI\n\n陈述\nCHEN SHU\n\n许怀川\nXU HUAICHUAN\n\n三位主演姓名采用中等字重中文黑体，英文姓名使用细窄的大写字母。\n\n演员姓名下方设置电影主宣传语：\n\n所有人都记得那一天，\n只有世界忘记了十三秒。\n\nEVERYONE REMEMBERS THAT DAY.\nONLY THE WORLD FORGOT THIRTEEN SECONDS.\n\n宣传标语具有明确的阅读层级，保持克制、冷静、精确的文字排列。\n\n【10 — 左侧时间机密档案文字区】\n\n在画面左侧约6%至25%的宽度范围内、画面高度28%至58%的区域，设置一组纵向排列的机密档案文字。\n\n左对齐，使用小号等宽字体及骨白色文字，档案标题和异常状态使用暗橙色。\n\n准确呈现以下文字：\n\n时间档案局\nTEMPORAL ARCHIVE\n\n绝密观测记录\nCLASSIFIED RECORD\n\n事件编号：TA-013\n观测日期：2086.11.13\n异常时刻：03:17:13\n缺失时长：00:00:13\n记录状态：无法恢复\n\nSIGNAL LOST\nMEMORY CORRUPTED\nTIME NOT FOUND\n\nARCHIVE NO. 000013\n\n异常等级：未知\n观测对象：全球时间轴\n\n禁止删除此记录\nDO NOT ERASE\n\n以细线、编号和不同字重组织档案信息，文字区与真实机械装置形成低干扰的视觉关系。\n\n【11 — 右侧故事简介与叙事文字区】\n\n在画面右侧约75%至94%的宽度范围内、画面高度28%至58%的区域，设置独立的纵向文字模块。\n\n采用清晰的小号中文无衬线字体，合理控制换行，不将文字挤压变形。\n\n完整呈现以下内容：\n\n关于消失的十三秒\n\n2086年11月13日，\n世界失去了十三秒。\n\n所有时钟继续运转，\n所有记忆保持完整，\n没有人察觉时间的断裂。\n\n直到一名档案研究员，\n在一段不存在的记录里，\n听见了来自明天的自己。\n\n如果时间可以被删除，\n那么存在是否也能被改写？\n\n下方增加英文叙事标语：\n\nWHAT IF TIME\nCOULD BE ERASED?\n\nWHAT IF YOU\nWERE NEVER HERE?\n\n右侧文案具有编辑设计式的阅读节奏，每个段落之间保持适当间距。\n\n【12 — 巨型中文电影标题设计】\n\n画面高度约64%至73%的区域，呈现极大尺寸的中文主片名：\n\n第十三秒\n\n四个汉字横向排列，占据画面约88%的宽度。\n\n采用厚重、冷峻、现代工业风格的定制黑体字形。\n\n字形结构端正，横竖笔画具有清晰几何秩序。部分笔画允许出现极小的结构切口，呼应时间缺失的概念，但绝不能破坏汉字的可辨识性。\n\n文字为骨白色，具有极其细微的印刷颗粒，不使用厚重立体浮雕、金属镀铬、发光描边或火焰特效。\n\n主标题是整张海报中面积最大的文字元素，具有极强的远距离识别能力。\n\n主标题下方准确呈现英文片名：\n\nTHE THIRTEENTH SECOND\n\n英文使用大写窄体无衬线字体，增加字母间距，整体宽度与中文主标题形成协调关系。\n\n【13 — 导演署名、类型与上映信息】\n\n在英文片名下方排列：\n\n顾远 导演作品\n\nA FILM BY GU YUAN\n\n科幻 / 悬疑 / 心理 / 剧情\n\nSCIENCE FICTION · MYSTERY · DRAMA\n\n下方设置极为清晰的上映日期：\n\n2027.11.13\n\n全球银幕同步开启\n\nONLY IN THEATERS\n\nTIME WILL NEVER BE THE SAME.\n\n上映日期采用较大的粗体等宽数字，信号橙色，作为下半部分唯一醒目的暖色信息。\n\n【14 — 底部密集电影演职员表】\n\n在画面高度84%至94%的区域设置经典电影海报式的密集演职员署名区，采用窄体无衬线字体和高度压缩的电影发行排版。\n\n中文演职员信息：\n\n序时影业 暗室电影 联合出品\n\n导演 顾远  编剧 沈言 顾远\n\n领衔主演 林知微 陈述 许怀川\n\n特别出演 周宁 陆深\n\n制片人 唐静  执行制片人 江屿\n\n摄影指导 宋白  美术指导 温禾\n\n剪辑指导 方序  原创音乐 陆闻\n\n声音设计 程默  视觉特效 林照\n\n服装设计 叶青  选角导演 周然\n\n英文演职员信息：\n\nCHRONO PICTURES PRESENTS\nA DARKROOM FILMS PRODUCTION\n\nA GU YUAN FILM\n\nLIN ZHIWEI · CHEN SHU · XU HU AICHUAN\n\nDIRECTED BY GU YUAN\nWRITTEN BY SHEN YAN AND GU YUAN\nPRODUCED BY TANG JING\n\nDIRECTOR OF PHOTOGRAPHY SONG BAI\nPRODUCTION DESIGN WEN HE\nEDITED BY FANG XU\nMUSIC BY LU WEN\nSOUND DESIGN CHENG MO\nVISUAL EFFECTS LIN ZHAO\n\n底部最小字号附加以下发行信息：\n\nCOLOR · 126 MIN · MANDARIN\n\n© 2027 CHRONO PICTURES.\nALL RIGHTS RESERVED.\n\nTHE FUTURE IS A MEMORY\nWE HAVE NOT EXPERIENCED YET.\n\n所有演职员文字以细密但有秩序的方式排列，不出现随意生成的乱码或无意义字母。\n\n【15 — 最终印刷与视觉完成度】\n\n最终输出必须是一张完整的平面电影海报正视图，无外部相框、无墙面展示、无画廊环境、无手持海报样机、无透视变形。\n\n整体具有成熟电影艺术指导、摄影指导、字体设计师及国际发行物料设计团队共同制作的完成度。\n\n通过巨大机械圆环、微小人物、缺失扇区、深色工业建筑、骨白色超大标题、信号橙日期以及大量密集但精确的中英文信息形成统一视觉系统。\n\n图像复杂而不混乱，文字密集而不拥挤，画面具有明确的第一视觉中心、第二视觉中心和第三阅读层级。\n\n远看能够辨识巨大电影标题与圆形主视觉；中距离能够阅读演员姓名、宣传语与上映日期；近看能够阅读故事简介、时间档案及密集演职员表。\n\n将电影摄影、叙事空间、工业场景美术、平面字体设计及真实印刷质感整合为一张具有收藏价值的原创科幻电影海报。"
+      }
+    },
+    {
+      "id": 21,
+      "type": "CLIPTextEncode",
+      "pos": [
+        25,
+        780
+      ],
+      "size": [
+        470,
+        115
+      ],
+      "flags": {},
+      "order": 28,
+      "mode": 0,
+      "properties": {
+        "Node name for S&R": "CLIPTextEncode",
+        "widget_ue_connectable": {}
+      },
+      "inputs": [
+        {
+          "label": "text",
+          "name": "text",
+          "type": "STRING",
+          "widget": {
+            "name": "text"
+          },
+          "link": null
+        },
+        {
+          "label": "clip",
+          "name": "clip",
+          "type": "CLIP",
+          "link": 20
+        }
+      ],
+      "outputs": [
+        {
+          "label": "CONDITIONING",
+          "name": "CONDITIONING",
+          "type": "CONDITIONING",
+          "slot_index": 0,
+          "links": [
+            25,
+            154
+          ]
+        }
+      ],
+      "title": "文生图 | 负向提示词",
+      "widgets_values": [
+        ""
+      ],
+      "widgets_values_named": {
+        "text": ""
+      }
+    },
+    {
+      "id": 24,
+      "type": "EmptyHiDreamO1LatentImage",
+      "pos": [
+        540,
+        530
+      ],
+      "size": [
+        280,
+        130
+      ],
+      "flags": {},
+      "order": 34,
+      "mode": 0,
+      "properties": {
+        "Node name for S&R": "EmptyHiDreamO1LatentImage",
+        "widget_ue_connectable": {
+          "width": true,
+          "height": true
+        }
+      },
+      "inputs": [
+        {
+          "label": "width",
+          "name": "width",
+          "type": "INT",
+          "widget": {
+            "name": "width"
+          },
+          "link": 149
+        },
+        {
+          "label": "height",
+          "name": "height",
+          "type": "INT",
+          "widget": {
+            "name": "height"
+          },
+          "link": 150
+        },
+        {
+          "label": "batch_size",
+          "name": "batch_size",
+          "type": "INT",
+          "widget": {
+            "name": "batch_size"
+          },
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "label": "LATENT",
+          "name": "LATENT",
+          "type": "LATENT",
+          "slot_index": 0,
+          "links": [
+            26,
+            173
+          ]
+        }
+      ],
+      "widgets_values": [
+        2048,
+        2048,
+        1
+      ],
+      "widgets_values_named": {
+        "width": 2048,
+        "height": 2048,
+        "batch_size": 1
+      }
+    },
+    {
+      "id": 25,
+      "type": "KSampler",
+      "pos": [
+        920,
+        530
+      ],
+      "size": [
+        320,
+        300
+      ],
+      "flags": {},
+      "order": 38,
+      "mode": 0,
+      "properties": {
+        "Node name for S&R": "KSampler",
+        "widget_ue_connectable": {
+          "seed": true,
+          "cfg": true,
+          "steps": true
+        }
+      },
+      "inputs": [
+        {
+          "label": "model",
+          "name": "model",
+          "type": "MODEL",
+          "link": 23
+        },
+        {
+          "label": "seed",
+          "name": "seed",
+          "type": "INT",
+          "widget": {
+            "name": "seed"
+          },
+          "link": 155
+        },
+        {
+          "label": "steps",
+          "name": "steps",
+          "type": "INT",
+          "widget": {
+            "name": "steps"
+          },
+          "link": 28
+        },
+        {
+          "label": "cfg",
+          "name": "cfg",
+          "type": "FLOAT",
+          "widget": {
+            "name": "cfg"
+          },
+          "link": 29
+        },
+        {
+          "label": "sampler_name",
+          "name": "sampler_name",
+          "type": "COMBO",
+          "widget": {
+            "name": "sampler_name"
+          },
+          "link": null
+        },
+        {
+          "label": "scheduler",
+          "name": "scheduler",
+          "type": "COMBO",
+          "widget": {
+            "name": "scheduler"
+          },
+          "link": null
+        },
+        {
+          "label": "positive",
+          "name": "positive",
+          "type": "CONDITIONING",
+          "link": 24
+        },
+        {
+          "label": "negative",
+          "name": "negative",
+          "type": "CONDITIONING",
+          "link": 25
+        },
+        {
+          "label": "latent_image",
+          "name": "latent_image",
+          "type": "LATENT",
+          "link": 26
+        },
+        {
+          "label": "denoise",
+          "name": "denoise",
+          "type": "FLOAT",
+          "widget": {
+            "name": "denoise"
+          },
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "label": "LATENT",
+          "name": "LATENT",
+          "type": "LATENT",
+          "slot_index": 0,
+          "links": [
+            30
+          ]
+        }
+      ],
+      "title": "文生图 | 普通采样",
+      "widgets_values": [
+        493925496392934,
+        "fixed",
+        8,
+        1,
+        "euler",
+        "simple",
+        1
+      ],
+      "widgets_values_named": {
+        "seed": 493925496392934,
+        "control_after_generate": "fixed",
+        "steps": 8,
+        "cfg": 1,
+        "sampler_name": "euler",
+        "scheduler": "simple",
+        "denoise": 1
+      }
+    },
+    {
+      "id": 26,
+      "type": "VAEDecode",
+      "pos": [
+        1360.542363885781,
+        551.5630046326554
+      ],
+      "size": [
+        220,
+        85
+      ],
+      "flags": {},
+      "order": 42,
+      "mode": 0,
+      "properties": {
+        "Node name for S&R": "VAEDecode",
+        "widget_ue_connectable": {}
+      },
+      "inputs": [
+        {
+          "label": "samples",
+          "name": "samples",
+          "type": "LATENT",
+          "link": 30
+        },
+        {
+          "label": "vae",
+          "name": "vae",
+          "type": "VAE",
+          "link": 31
+        }
+      ],
+      "outputs": [
+        {
+          "label": "IMAGE",
+          "name": "IMAGE",
+          "type": "IMAGE",
+          "slot_index": 0,
+          "links": [
+            190
+          ]
+        }
+      ]
+    },
+    {
+      "id": 45,
+      "type": "SaveImage",
+      "pos": [
+        2490,
+        530
+      ],
+      "size": [
+        510,
+        570
+      ],
+      "flags": {},
+      "order": 79,
+      "mode": 0,
+      "properties": {
+        "Node name for S&R": "SaveImage",
+        "widget_ue_connectable": {}
+      },
+      "inputs": [
+        {
+          "label": "images",
+          "name": "images",
+          "type": "IMAGE",
+          "link": 193
+        },
+        {
+          "label": "filename_prefix",
+          "name": "filename_prefix",
+          "type": "STRING",
+          "widget": {
+            "name": "filename_prefix"
+          },
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "label": "image_urls",
+          "name": "image_urls",
+          "type": "STRING",
+          "slot_index": 0,
+          "links": []
+        },
+        {
+          "label": "images",
+          "name": "images",
+          "type": "IMAGE",
+          "links": null
+        }
+      ],
+      "widgets_values": [
+        "SenseNova-U1.6/T2I"
+      ],
+      "widgets_values_named": {
+        "filename_prefix": "SenseNova-U1.6/T2I"
+      }
+    },
+    {
+      "id": 46,
+      "type": "LoadImage",
+      "pos": [
+        18.73065419526625,
+        1844.8157071271592
+      ],
+      "size": [
+        290,
+        314
+      ],
+      "flags": {},
+      "order": 7,
+      "mode": 2,
+      "properties": {
+        "Node name for S&R": "LoadImage",
+        "widget_ue_connectable": {},
+        "guhaiImageValue": "d55137c2fea4c2ddb0af1f37c317f9b7c5af6d888cbbf164e261c705ffb4c30c.png"
+      },
+      "inputs": [
+        {
+          "label": "image",
+          "name": "image",
+          "type": "COMBO",
+          "widget": {
+            "name": "image"
+          },
+          "link": null
+        },
+        {
+          "label": "upload",
+          "name": "upload",
+          "type": "IMAGEUPLOAD",
+          "widget": {
+            "name": "upload"
+          },
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "label": "IMAGE",
+          "name": "IMAGE",
+          "type": "IMAGE",
+          "slot_index": 0,
+          "links": [
+            71,
+            235
+          ]
+        },
+        {
+          "label": "MASK",
+          "name": "MASK",
+          "type": "MASK",
+          "slot_index": 1,
+          "links": []
+        }
+      ],
+      "widgets_values": [
+        "d55137c2fea4c2ddb0af1f37c317f9b7c5af6d888cbbf164e261c705ffb4c30c.png",
+        "image"
+      ],
+      "widgets_values_named": {
+        "image": "d55137c2fea4c2ddb0af1f37c317f9b7c5af6d888cbbf164e261c705ffb4c30c.png",
+        "upload": "image"
+      }
+    },
+    {
+      "id": 47,
+      "type": "LoadImage",
+      "pos": [
+        349.11966724965254,
+        1850.711193192142
+      ],
+      "size": [
+        290,
+        314
+      ],
+      "flags": {},
+      "order": 8,
+      "mode": 2,
+      "properties": {
+        "Node name for S&R": "LoadImage",
+        "widget_ue_connectable": {},
+        "guhaiImageValue": "d3085f655b5c779557df3ebe8d06e34911f21f27df86c432164f03fabecd8b71.png"
+      },
+      "inputs": [
+        {
+          "label": "image",
+          "name": "image",
+          "type": "COMBO",
+          "widget": {
+            "name": "image"
+          },
+          "link": null
+        },
+        {
+          "label": "upload",
+          "name": "upload",
+          "type": "IMAGEUPLOAD",
+          "widget": {
+            "name": "upload"
+          },
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "label": "IMAGE",
+          "name": "IMAGE",
+          "type": "IMAGE",
+          "slot_index": 0,
+          "links": [
+            236
+          ]
+        },
+        {
+          "label": "MASK",
+          "name": "MASK",
+          "type": "MASK",
+          "slot_index": 1,
+          "links": []
+        }
+      ],
+      "widgets_values": [
+        "d3085f655b5c779557df3ebe8d06e34911f21f27df86c432164f03fabecd8b71.png",
+        "image"
+      ],
+      "widgets_values_named": {
+        "image": "d3085f655b5c779557df3ebe8d06e34911f21f27df86c432164f03fabecd8b71.png",
+        "upload": "image"
+      }
+    },
+    {
+      "id": 48,
+      "type": "LoadImage",
+      "pos": [
+        683.0235496193632,
+        1850.2991681241317
+      ],
+      "size": [
+        290,
+        290
+      ],
+      "flags": {},
+      "order": 9,
+      "mode": 2,
+      "properties": {
+        "Node name for S&R": "LoadImage",
+        "widget_ue_connectable": {},
+        "guhaiImageValue": ""
+      },
+      "inputs": [
+        {
+          "label": "image",
+          "name": "image",
+          "type": "COMBO",
+          "widget": {
+            "name": "image"
+          },
+          "link": null
+        },
+        {
+          "label": "upload",
+          "name": "upload",
+          "type": "IMAGEUPLOAD",
+          "widget": {
+            "name": "upload"
+          },
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "label": "IMAGE",
+          "name": "IMAGE",
+          "type": "IMAGE",
+          "slot_index": 0,
+          "links": []
+        },
+        {
+          "label": "MASK",
+          "name": "MASK",
+          "type": "MASK",
+          "slot_index": 1,
+          "links": []
+        }
+      ],
+      "widgets_values": [
+        "",
+        "image"
+      ],
+      "widgets_values_named": {
+        "image": "",
+        "upload": "image"
+      }
+    },
+    {
+      "id": 49,
+      "type": "LoadImage",
+      "pos": [
+        996.8908155084505,
+        1851.6568166799875
+      ],
+      "size": [
+        290,
+        290
+      ],
+      "flags": {},
+      "order": 10,
+      "mode": 2,
+      "properties": {
+        "Node name for S&R": "LoadImage",
+        "widget_ue_connectable": {},
+        "guhaiImageValue": ""
+      },
+      "inputs": [
+        {
+          "label": "image",
+          "name": "image",
+          "type": "COMBO",
+          "widget": {
+            "name": "image"
+          },
+          "link": null
+        },
+        {
+          "label": "upload",
+          "name": "upload",
+          "type": "IMAGEUPLOAD",
+          "widget": {
+            "name": "upload"
+          },
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "label": "IMAGE",
+          "name": "IMAGE",
+          "type": "IMAGE",
+          "slot_index": 0,
+          "links": []
+        },
+        {
+          "label": "MASK",
+          "name": "MASK",
+          "type": "MASK",
+          "slot_index": 1,
+          "links": []
+        }
+      ],
+      "widgets_values": [
+        "",
+        "image"
+      ],
+      "widgets_values_named": {
+        "image": "",
+        "upload": "image"
+      }
+    },
+    {
+      "id": 50,
+      "type": "LoadImage",
+      "pos": [
+        1311.5540651893007,
+        1855.9169453021464
+      ],
+      "size": [
+        290,
+        290
+      ],
+      "flags": {},
+      "order": 11,
+      "mode": 2,
+      "properties": {
+        "Node name for S&R": "LoadImage",
+        "widget_ue_connectable": {},
+        "guhaiImageValue": ""
+      },
+      "inputs": [
+        {
+          "label": "image",
+          "name": "image",
+          "type": "COMBO",
+          "widget": {
+            "name": "image"
+          },
+          "link": null
+        },
+        {
+          "label": "upload",
+          "name": "upload",
+          "type": "IMAGEUPLOAD",
+          "widget": {
+            "name": "upload"
+          },
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "label": "IMAGE",
+          "name": "IMAGE",
+          "type": "IMAGE",
+          "slot_index": 0,
+          "links": []
+        },
+        {
+          "label": "MASK",
+          "name": "MASK",
+          "type": "MASK",
+          "slot_index": 1,
+          "links": []
+        }
+      ],
+      "widgets_values": [
+        "",
+        "image"
+      ],
+      "widgets_values_named": {
+        "image": "",
+        "upload": "image"
+      }
+    },
+    {
+      "id": 51,
+      "type": "ResizeImageMaskNode",
+      "pos": [
+        1640,
+        1850
+      ],
+      "size": [
+        350,
+        106
+      ],
+      "flags": {},
+      "order": 33,
+      "mode": 2,
+      "properties": {
+        "Node name for S&R": "ResizeImageMaskNode",
+        "widget_ue_connectable": {}
+      },
+      "inputs": [
+        {
+          "label": "input",
+          "name": "input",
+          "type": "IMAGE,MASK",
+          "link": 71
+        },
+        {
+          "label": "resize_type",
+          "name": "resize_type",
+          "type": "COMFY_DYNAMICCOMBO_V3",
+          "widget": {
+            "name": "resize_type"
+          },
+          "link": null
+        },
+        {
+          "label": "scale_method",
+          "name": "scale_method",
+          "type": "COMBO",
+          "widget": {
+            "name": "scale_method"
+          },
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "label": "resized",
+          "name": "resized",
+          "type": "*",
+          "slot_index": 0,
+          "links": [
+            72
+          ]
+        }
+      ],
+      "widgets_values": [
+        "scale total pixels",
+        4,
+        "area"
+      ],
+      "widgets_values_named": {
+        "resize_type": "scale total pixels",
+        "resize_type.megapixels": 4,
+        "scale_method": "area"
+      }
+    },
+    {
+      "id": 52,
+      "type": "ResizeImageMaskNode",
+      "pos": [
+        1640,
+        2020
+      ],
+      "size": [
+        350,
+        106
+      ],
+      "flags": {},
+      "order": 37,
+      "mode": 2,
+      "properties": {
+        "Node name for S&R": "ResizeImageMaskNode",
+        "widget_ue_connectable": {}
+      },
+      "inputs": [
+        {
+          "label": "input",
+          "name": "input",
+          "type": "IMAGE,MASK",
+          "link": 72
+        },
+        {
+          "label": "resize_type",
+          "name": "resize_type",
+          "type": "COMFY_DYNAMICCOMBO_V3",
+          "widget": {
+            "name": "resize_type"
+          },
+          "link": null
+        },
+        {
+          "label": "scale_method",
+          "name": "scale_method",
+          "type": "COMBO",
+          "widget": {
+            "name": "scale_method"
+          },
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "label": "resized",
+          "name": "resized",
+          "type": "*",
+          "slot_index": 0,
+          "links": [
+            73,
+            87
+          ]
+        }
+      ],
+      "widgets_values": [
+        "scale to multiple",
+        32,
+        "lanczos"
+      ],
+      "widgets_values_named": {
+        "resize_type": "scale to multiple",
+        "resize_type.multiple": 32,
+        "scale_method": "lanczos"
+      }
+    },
+    {
+      "id": 53,
+      "type": "GetImageSize",
+      "pos": [
+        2050,
+        1850
+      ],
+      "size": [
+        290,
+        95
+      ],
+      "flags": {},
+      "order": 40,
+      "mode": 2,
+      "properties": {
+        "Node name for S&R": "GetImageSize",
+        "widget_ue_connectable": {}
+      },
+      "inputs": [
+        {
+          "label": "image",
+          "name": "image",
+          "type": "IMAGE",
+          "link": 73
+        }
+      ],
+      "outputs": [
+        {
+          "label": "width",
+          "name": "width",
+          "type": "INT",
+          "slot_index": 0,
+          "links": [
+            141
+          ]
+        },
+        {
+          "label": "height",
+          "name": "height",
+          "type": "INT",
+          "slot_index": 1,
+          "links": [
+            144
+          ]
+        },
+        {
+          "label": "batch_size",
+          "name": "batch_size",
+          "type": "INT",
+          "slot_index": 2,
+          "links": []
+        }
+      ]
+    },
+    {
+      "id": 54,
+      "type": "MarkdownNote",
+      "pos": [
+        19.041810453933223,
+        2205.0544558939414
+      ],
+      "size": [
+        662.7979446108588,
+        88
+      ],
+      "flags": {},
+      "order": 12,
+      "mode": 2,
+      "properties": {
+        "widget_ue_connectable": {},
+        "Node name for S&R": "MarkdownNote"
+      },
+      "inputs": [],
+      "outputs": [],
+      "widgets_values": [
+        "**参考图 1 已连接，需先上传。** 图 2–5 是可选输入：先上传，再将 IMAGE 接至下方 HiDream-O1 Reference Images 的空端口；端口会扩展。没有上传的图片不要接线。"
+      ],
+      "widgets_values_named": {
+        "text": "**参考图 1 已连接，需先上传。** 图 2–5 是可选输入：先上传，再将 IMAGE 接至下方 HiDream-O1 Reference Images 的空端口；端口会扩展。没有上传的图片不要接线。"
+      },
+      "color": "#432",
+      "bgcolor": "#653"
+    },
+    {
+      "id": 62,
+      "type": "CLIPTextEncode",
+      "pos": [
+        25,
+        2340
+      ],
+      "size": [
+        420,
+        180
+      ],
+      "flags": {},
+      "order": 29,
+      "mode": 2,
+      "properties": {
+        "Node name for S&R": "CLIPTextEncode",
+        "widget_ue_connectable": {}
+      },
+      "inputs": [
+        {
+          "label": "text",
+          "name": "text",
+          "type": "STRING",
+          "widget": {
+            "name": "text"
+          },
+          "link": null
+        },
+        {
+          "label": "clip",
+          "name": "clip",
+          "type": "CLIP",
+          "link": 82
+        }
+      ],
+      "outputs": [
+        {
+          "label": "CONDITIONING",
+          "name": "CONDITIONING",
+          "type": "CONDITIONING",
+          "slot_index": 0,
+          "links": [
+            85
+          ]
+        }
+      ],
+      "title": "图像编辑 | 编辑指令",
+      "widgets_values": [
+        "将图一画风改为图二风格\n"
+      ],
+      "widgets_values_named": {
+        "text": "将图一画风改为图二风格\n"
+      }
+    },
+    {
+      "id": 63,
+      "type": "CLIPTextEncode",
+      "pos": [
+        25,
+        2580
+      ],
+      "size": [
+        420,
+        115
+      ],
+      "flags": {},
+      "order": 30,
+      "mode": 2,
+      "properties": {
+        "Node name for S&R": "CLIPTextEncode",
+        "widget_ue_connectable": {}
+      },
+      "inputs": [
+        {
+          "label": "text",
+          "name": "text",
+          "type": "STRING",
+          "widget": {
+            "name": "text"
+          },
+          "link": null
+        },
+        {
+          "label": "clip",
+          "name": "clip",
+          "type": "CLIP",
+          "link": 84
+        }
+      ],
+      "outputs": [
+        {
+          "label": "CONDITIONING",
+          "name": "CONDITIONING",
+          "type": "CONDITIONING",
+          "slot_index": 0,
+          "links": [
+            86
+          ]
+        }
+      ],
+      "title": "图像编辑 | 负向提示词",
+      "widgets_values": [
+        ""
+      ],
+      "widgets_values_named": {
+        "text": ""
+      }
+    },
+    {
+      "id": 64,
+      "type": "HiDreamO1ReferenceImages",
+      "pos": [
+        490,
+        2340
+      ],
+      "size": [
+        300,
+        160
+      ],
+      "flags": {},
+      "order": 41,
+      "mode": 2,
+      "properties": {
+        "Node name for S&R": "HiDreamO1ReferenceImages",
+        "widget_ue_connectable": {}
+      },
+      "inputs": [
+        {
+          "label": "positive",
+          "name": "positive",
+          "type": "CONDITIONING",
+          "link": 85
+        },
+        {
+          "label": "negative",
+          "name": "negative",
+          "type": "CONDITIONING",
+          "link": 86
+        },
+        {
+          "name": "images",
+          "type": "COMFY_AUTOGROW_V3",
+          "link": null
+        },
+        {
+          "label": "参考图 1 (Image-1)",
+          "name": "images.image_1",
+          "shape": 7,
+          "type": "IMAGE",
+          "link": 87
+        },
+        {
+          "label": "参考图 2 (Image-2)",
+          "name": "images.image_2",
+          "shape": 7,
+          "type": "IMAGE",
+          "link": 236
+        },
+        {
+          "label": "参考图 3 (Image-3)",
+          "name": "images.image_3",
+          "shape": 7,
+          "type": "IMAGE",
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "label": "positive",
+          "name": "positive",
+          "type": "CONDITIONING",
+          "slot_index": 0,
+          "links": [
+            90,
+            195
+          ]
+        },
+        {
+          "label": "negative",
+          "name": "negative",
+          "type": "CONDITIONING",
+          "slot_index": 1,
+          "links": [
+            92,
+            196
+          ]
+        }
+      ]
+    },
+    {
+      "id": 66,
+      "type": "EmptyHiDreamO1LatentImage",
+      "pos": [
+        835,
+        2520
+      ],
+      "size": [
+        280,
+        130
+      ],
+      "flags": {},
+      "order": 52,
+      "mode": 2,
+      "properties": {
+        "Node name for S&R": "EmptyHiDreamO1LatentImage",
+        "widget_ue_connectable": {
+          "width": true,
+          "height": true
+        }
+      },
+      "inputs": [
+        {
+          "label": "width",
+          "name": "width",
+          "type": "INT",
+          "widget": {
+            "name": "width"
+          },
+          "link": 88
+        },
+        {
+          "label": "height",
+          "name": "height",
+          "type": "INT",
+          "widget": {
+            "name": "height"
+          },
+          "link": 89
+        },
+        {
+          "label": "batch_size",
+          "name": "batch_size",
+          "type": "INT",
+          "widget": {
+            "name": "batch_size"
+          },
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "label": "LATENT",
+          "name": "LATENT",
+          "type": "LATENT",
+          "slot_index": 0,
+          "links": [
+            96,
+            212
+          ]
+        }
+      ],
+      "widgets_values": [
+        2048,
+        2048,
+        1
+      ],
+      "widgets_values_named": {
+        "width": 2048,
+        "height": 2048,
+        "batch_size": 1
+      }
+    },
+    {
+      "id": 67,
+      "type": "SenseNovaConditioning",
+      "pos": [
+        835,
+        2335
+      ],
+      "size": [
+        315,
+        142
+      ],
+      "flags": {},
+      "order": 46,
+      "mode": 2,
+      "properties": {
+        "Node name for S&R": "SenseNovaConditioning",
+        "widget_ue_connectable": {}
+      },
+      "inputs": [
+        {
+          "label": "conditioning",
+          "name": "conditioning",
+          "type": "CONDITIONING",
+          "link": 90
+        },
+        {
+          "label": "task",
+          "name": "task",
+          "type": "COMFY_DYNAMICCOMBO_V3",
+          "widget": {
+            "name": "task"
+          },
+          "link": null
+        },
+        {
+          "label": "max_tokens",
+          "name": "max_tokens",
+          "type": "INT",
+          "widget": {
+            "name": "max_tokens"
+          },
+          "link": null
+        },
+        {
+          "label": "clip",
+          "name": "clip",
+          "shape": 7,
+          "type": "CLIP",
+          "link": 91
+        },
+        {
+          "label": "negative",
+          "name": "negative",
+          "shape": 7,
+          "type": "CONDITIONING",
+          "link": 92
+        }
+      ],
+      "outputs": [
+        {
+          "label": "conditioning",
+          "name": "conditioning",
+          "type": "CONDITIONING",
+          "slot_index": 0,
+          "links": [
+            94
+          ]
+        },
+        {
+          "label": "generated_text",
+          "name": "generated_text",
+          "type": "STRING",
+          "slot_index": 1,
+          "links": []
+        },
+        {
+          "label": "negative",
+          "name": "negative",
+          "type": "CONDITIONING",
+          "slot_index": 2,
+          "links": [
+            95
+          ]
+        },
+        {
+          "label": "image_requested",
+          "name": "image_requested",
+          "type": "BOOLEAN",
+          "slot_index": 3,
+          "links": []
+        }
+      ],
+      "widgets_values": [
+        "image",
+        1024
+      ],
+      "widgets_values_named": {
+        "task": "image",
+        "max_tokens": 1024
+      }
+    },
+    {
+      "id": 68,
+      "type": "KSampler",
+      "pos": [
+        1200,
+        2340
+      ],
+      "size": [
+        320,
+        300
+      ],
+      "flags": {},
+      "order": 55,
+      "mode": 2,
+      "properties": {
+        "Node name for S&R": "KSampler",
+        "widget_ue_connectable": {
+          "seed": true,
+          "cfg": true,
+          "steps": true
+        }
+      },
+      "inputs": [
+        {
+          "label": "model",
+          "name": "model",
+          "type": "MODEL",
+          "link": 93
+        },
+        {
+          "label": "seed",
+          "name": "seed",
+          "type": "INT",
+          "widget": {
+            "name": "seed"
+          },
+          "link": 194
+        },
+        {
+          "label": "steps",
+          "name": "steps",
+          "type": "INT",
+          "widget": {
+            "name": "steps"
+          },
+          "link": 98
+        },
+        {
+          "label": "cfg",
+          "name": "cfg",
+          "type": "FLOAT",
+          "widget": {
+            "name": "cfg"
+          },
+          "link": 99
+        },
+        {
+          "label": "sampler_name",
+          "name": "sampler_name",
+          "type": "COMBO",
+          "widget": {
+            "name": "sampler_name"
+          },
+          "link": null
+        },
+        {
+          "label": "scheduler",
+          "name": "scheduler",
+          "type": "COMBO",
+          "widget": {
+            "name": "scheduler"
+          },
+          "link": null
+        },
+        {
+          "label": "positive",
+          "name": "positive",
+          "type": "CONDITIONING",
+          "link": 94
+        },
+        {
+          "label": "negative",
+          "name": "negative",
+          "type": "CONDITIONING",
+          "link": 95
+        },
+        {
+          "label": "latent_image",
+          "name": "latent_image",
+          "type": "LATENT",
+          "link": 96
+        },
+        {
+          "label": "denoise",
+          "name": "denoise",
+          "type": "FLOAT",
+          "widget": {
+            "name": "denoise"
+          },
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "label": "LATENT",
+          "name": "LATENT",
+          "type": "LATENT",
+          "slot_index": 0,
+          "links": [
+            100
+          ]
+        }
+      ],
+      "title": "图像编辑 | 普通采样",
+      "widgets_values": [
+        5969619217414,
+        "fixed",
+        8,
+        1,
+        "euler",
+        "simple",
+        1
+      ],
+      "widgets_values_named": {
+        "seed": 5969619217414,
+        "control_after_generate": "fixed",
+        "steps": 8,
+        "cfg": 1,
+        "sampler_name": "euler",
+        "scheduler": "simple",
+        "denoise": 1
+      }
+    },
+    {
+      "id": 69,
+      "type": "VAEDecode",
+      "pos": [
+        1580,
+        2340
+      ],
+      "size": [
+        200,
+        85
+      ],
+      "flags": {},
+      "order": 61,
+      "mode": 2,
+      "properties": {
+        "Node name for S&R": "VAEDecode",
+        "widget_ue_connectable": {}
+      },
+      "inputs": [
+        {
+          "label": "samples",
+          "name": "samples",
+          "type": "LATENT",
+          "link": 100
+        },
+        {
+          "label": "vae",
+          "name": "vae",
+          "type": "VAE",
+          "link": 101
+        }
+      ],
+      "outputs": [
+        {
+          "label": "IMAGE",
+          "name": "IMAGE",
+          "type": "IMAGE",
+          "slot_index": 0,
+          "links": [
+            229
+          ]
+        }
+      ]
+    },
+    {
+      "id": 88,
+      "type": "SaveImage",
+      "pos": [
+        1940.664348927397,
+        2210.8290100416057
+      ],
+      "size": [
+        510,
+        570
+      ],
+      "flags": {},
+      "order": 81,
+      "mode": 2,
+      "properties": {
+        "Node name for S&R": "SaveImage",
+        "widget_ue_connectable": {}
+      },
+      "inputs": [
+        {
+          "label": "images",
+          "name": "images",
+          "type": "IMAGE",
+          "link": 232
+        },
+        {
+          "label": "filename_prefix",
+          "name": "filename_prefix",
+          "type": "STRING",
+          "widget": {
+            "name": "filename_prefix"
+          },
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "label": "image_urls",
+          "name": "image_urls",
+          "type": "STRING",
+          "slot_index": 0,
+          "links": []
+        },
+        {
+          "label": "images",
+          "name": "images",
+          "type": "IMAGE",
+          "links": [
+            234
+          ]
+        }
+      ],
+      "widgets_values": [
+        "SenseNova-U1.6/Edit"
+      ],
+      "widgets_values_named": {
+        "filename_prefix": "SenseNova-U1.6/Edit"
+      }
+    },
+    {
+      "id": 89,
+      "type": "PrimitiveBoolean",
+      "pos": [
+        2056.7855791505363,
+        2012.817183970752
+      ],
+      "size": [
+        263.9655729262598,
+        62.5290680850444
+      ],
+      "flags": {},
+      "order": 13,
+      "mode": 2,
+      "properties": {
+        "Node name for S&R": "PrimitiveBoolean",
+        "widget_ue_connectable": {}
+      },
+      "inputs": [
+        {
+          "label": "value",
+          "name": "value",
+          "type": "BOOLEAN",
+          "widget": {
+            "name": "value"
+          },
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "label": "BOOLEAN",
+          "name": "BOOLEAN",
+          "type": "BOOLEAN",
+          "slot_index": 0,
+          "links": [
+            143,
+            146
+          ]
+        }
+      ],
+      "title": "编辑自定义尺寸 | false=跟随图1",
+      "widgets_values": [
+        true
+      ],
+      "widgets_values_named": {
+        "value": true
+      }
+    },
+    {
+      "id": 92,
+      "type": "ComfySwitchNode",
+      "pos": [
+        2380,
+        1850
+      ],
+      "size": [
+        245,
+        110
+      ],
+      "flags": {},
+      "order": 44,
+      "mode": 2,
+      "properties": {
+        "Node name for S&R": "ComfySwitchNode",
+        "widget_ue_connectable": {
+          "switch": true
+        }
+      },
+      "inputs": [
+        {
+          "label": "switch",
+          "name": "switch",
+          "type": "BOOLEAN",
+          "widget": {
+            "name": "switch"
+          },
+          "link": 143
+        },
+        {
+          "label": "on_false",
+          "name": "on_false",
+          "shape": 7,
+          "type": "INT",
+          "link": 141
+        },
+        {
+          "label": "on_true",
+          "name": "on_true",
+          "shape": 7,
+          "type": "INT",
+          "link": 151
+        }
+      ],
+      "outputs": [
+        {
+          "label": "output",
+          "name": "output",
+          "type": "*",
+          "slot_index": 0,
+          "links": [
+            88
+          ]
+        }
+      ],
+      "widgets_values": [
+        false
+      ],
+      "widgets_values_named": {
+        "switch": false
+      }
+    },
+    {
+      "id": 93,
+      "type": "ComfySwitchNode",
+      "pos": [
+        2380,
+        2005
+      ],
+      "size": [
+        245,
+        110
+      ],
+      "flags": {},
+      "order": 45,
+      "mode": 2,
+      "properties": {
+        "Node name for S&R": "ComfySwitchNode",
+        "widget_ue_connectable": {
+          "switch": true
+        }
+      },
+      "inputs": [
+        {
+          "label": "switch",
+          "name": "switch",
+          "type": "BOOLEAN",
+          "widget": {
+            "name": "switch"
+          },
+          "link": 146
+        },
+        {
+          "label": "on_false",
+          "name": "on_false",
+          "shape": 7,
+          "type": "INT",
+          "link": 144
+        },
+        {
+          "label": "on_true",
+          "name": "on_true",
+          "shape": 7,
+          "type": "INT",
+          "link": 152
+        }
+      ],
+      "outputs": [
+        {
+          "label": "output",
+          "name": "output",
+          "type": "*",
+          "slot_index": 0,
+          "links": [
+            89
+          ]
+        }
+      ],
+      "widgets_values": [
+        false
+      ],
+      "widgets_values_named": {
+        "switch": false
+      }
+    },
+    {
+      "id": 94,
+      "type": "MarkdownNote",
+      "pos": [
+        2660,
+        1845
+      ],
+      "size": [
+        320,
+        230
+      ],
+      "flags": {},
+      "order": 14,
+      "mode": 2,
+      "properties": {
+        "widget_ue_connectable": {},
+        "Node name for S&R": "MarkdownNote"
+      },
+      "inputs": [],
+      "outputs": [],
+      "widgets_values": [
+        "**编辑尺寸**\n\n关闭：跟随缩放并对齐 32 后的图 1。\n开启：使用顶部共享 Resolution Selector 的宽高。"
+      ],
+      "widgets_values_named": {
+        "text": "**编辑尺寸**\n\n关闭：跟随缩放并对齐 32 后的图 1。\n开启：使用顶部共享 Resolution Selector 的宽高。"
+      },
+      "color": "#432",
+      "bgcolor": "#653"
+    },
+    {
+      "id": 95,
+      "type": "ResolutionSelector",
+      "pos": [
+        1148.1975938262694,
+        260.9224379223111
+      ],
+      "size": [
+        341.54496705489464,
+        150
+      ],
+      "flags": {},
+      "order": 15,
+      "mode": 0,
+      "properties": {
+        "Node name for S&R": "ResolutionSelector",
+        "widget_ue_connectable": {}
+      },
+      "inputs": [
+        {
+          "label": "aspect_ratio",
+          "name": "aspect_ratio",
+          "type": "COMBO",
+          "widget": {
+            "name": "aspect_ratio"
+          },
+          "link": null
+        },
+        {
+          "label": "megapixels",
+          "name": "megapixels",
+          "type": "FLOAT",
+          "widget": {
+            "name": "megapixels"
+          },
+          "link": null
+        },
+        {
+          "label": "multiple",
+          "name": "multiple",
+          "type": "INT",
+          "widget": {
+            "name": "multiple"
+          },
+          "link": null
+        },
+        {
+          "label": "preview",
+          "name": "preview",
+          "shape": 7,
+          "type": "RESOLUTION_PREVIEW",
+          "widget": {
+            "name": "preview"
+          },
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "label": "width",
+          "name": "width",
+          "type": "INT",
+          "slot_index": 0,
+          "links": [
+            149,
+            151
+          ]
+        },
+        {
+          "label": "height",
+          "name": "height",
+          "type": "INT",
+          "slot_index": 1,
+          "links": [
+            150,
+            152
+          ]
+        }
+      ],
+      "title": "共享画幅与总像素 | Resolution Selector",
+      "widgets_values": [
+        "16:9 (Widescreen)",
+        4,
+        32
+      ],
+      "widgets_values_named": {
+        "aspect_ratio": "16:9 (Widescreen)",
+        "megapixels": 4,
+        "multiple": 32
+      }
+    },
+    {
+      "id": 97,
+      "type": "Fast Groups Muter (rgthree)",
+      "pos": [
+        1655,
+        55
+      ],
+      "size": [
+        610,
+        120
+      ],
+      "flags": {
+        "pinned": true
+      },
+      "order": 16,
+      "mode": 0,
+      "properties": {
+        "matchColors": "",
+        "matchTitle": "^MODE_0[12]",
+        "showNav": true,
+        "sort": "alphanumeric",
+        "customSortAlphabet": "",
+        "toggleRestriction": "always one",
+        "widget_ue_connectable": {},
+        "showAllGraphs": false
+      },
+      "inputs": [],
+      "outputs": [
+        {
+          "label": "OPT_CONNECTION",
+          "name": "OPT_CONNECTION",
+          "type": "*",
+          "slot_index": 0,
+          "links": []
+        }
+      ],
+      "color": "#a00000",
+      "bgcolor": "#c00000"
+    },
+    {
+      "id": 98,
+      "type": "PrimitiveBoolean",
+      "pos": [
+        1655,
+        215
+      ],
+      "size": [
+        290,
+        85
+      ],
+      "flags": {},
+      "order": 17,
+      "mode": 0,
+      "properties": {
+        "Node name for S&R": "PrimitiveBoolean",
+        "widget_ue_connectable": {}
+      },
+      "inputs": [
+        {
+          "label": "value",
+          "name": "value",
+          "type": "BOOLEAN",
+          "widget": {
+            "name": "value"
+          },
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "label": "BOOLEAN",
+          "name": "BOOLEAN",
+          "type": "BOOLEAN",
+          "slot_index": 0,
+          "links": [
+            192
+          ]
+        }
+      ],
+      "title": "文生图 | 原生自修正",
+      "widgets_values": [
+        true
+      ],
+      "widgets_values_named": {
+        "value": true
+      }
+    },
+    {
+      "id": 99,
+      "type": "PrimitiveBoolean",
+      "pos": [
+        1975,
+        215
+      ],
+      "size": [
+        290,
+        85
+      ],
+      "flags": {},
+      "order": 18,
+      "mode": 0,
+      "properties": {
+        "Node name for S&R": "PrimitiveBoolean",
+        "widget_ue_connectable": {}
+      },
+      "inputs": [
+        {
+          "label": "value",
+          "name": "value",
+          "type": "BOOLEAN",
+          "widget": {
+            "name": "value"
+          },
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "label": "BOOLEAN",
+          "name": "BOOLEAN",
+          "type": "BOOLEAN",
+          "slot_index": 0,
+          "links": [
+            231
+          ]
+        }
+      ],
+      "title": "图像编辑 | 原生自修正",
+      "widgets_values": [
+        true
+      ],
+      "widgets_values_named": {
+        "value": true
+      }
+    },
+    {
+      "id": 100,
+      "type": "HiDreamO1ReferenceImages",
+      "pos": [
+        25,
+        950
+      ],
+      "size": [
+        470,
+        66
+      ],
+      "flags": {},
+      "order": 36,
+      "mode": 0,
+      "properties": {
+        "Node name for S&R": "HiDreamO1ReferenceImages",
+        "widget_ue_connectable": {}
+      },
+      "inputs": [
+        {
+          "label": "positive",
+          "name": "positive",
+          "type": "CONDITIONING",
+          "link": 153
+        },
+        {
+          "label": "negative",
+          "name": "negative",
+          "type": "CONDITIONING",
+          "link": 154
+        },
+        {
+          "name": "images",
+          "type": "COMFY_AUTOGROW_V3",
+          "link": null
+        },
+        {
+          "label": "参考图 1 (Image-1)",
+          "name": "images.image_1",
+          "shape": 7,
+          "type": "IMAGE",
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "label": "positive",
+          "name": "positive",
+          "type": "CONDITIONING",
+          "slot_index": 0,
+          "links": [
+            156
+          ]
+        },
+        {
+          "label": "negative",
+          "name": "negative",
+          "type": "CONDITIONING",
+          "slot_index": 1,
+          "links": [
+            157
+          ]
+        }
+      ],
+      "title": "文生图 | 原生条件（无参考图）"
+    },
+    {
+      "id": 101,
+      "type": "PrimitiveInt",
+      "pos": [
+        540,
+        760
+      ],
+      "size": [
+        290,
+        85
+      ],
+      "flags": {},
+      "order": 19,
+      "mode": 0,
+      "properties": {
+        "Node name for S&R": "PrimitiveInt",
+        "widget_ue_connectable": {}
+      },
+      "inputs": [
+        {
+          "label": "value",
+          "name": "value",
+          "type": "INT",
+          "widget": {
+            "name": "value"
+          },
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "label": "INT",
+          "name": "INT",
+          "type": "INT",
+          "slot_index": 0,
+          "links": [
+            155,
+            169
+          ]
+        }
+      ],
+      "title": "随机种子 | 普通与自修正共用",
+      "widgets_values": [
+        -771837865046263,
+        "randomize"
+      ],
+      "widgets_values_named": {
+        "value": -771837865046263,
+        "control_after_generate": "randomize"
+      }
+    },
+    {
+      "id": 102,
+      "type": "CreateList",
+      "pos": [
+        540,
+        1190
+      ],
+      "size": [
+        285,
+        110
+      ],
+      "flags": {},
+      "order": 39,
+      "mode": 0,
+      "properties": {
+        "Node name for S&R": "CreateList",
+        "widget_ue_connectable": {}
+      },
+      "inputs": [
+        {
+          "name": "inputs",
+          "type": "COMFY_AUTOGROW_V3",
+          "link": null
+        },
+        {
+          "label": "inputs.input0",
+          "name": "inputs.input0",
+          "type": "*",
+          "link": 156
+        },
+        {
+          "label": "inputs.input1",
+          "name": "inputs.input1",
+          "shape": 7,
+          "type": "*",
+          "link": 157
+        },
+        {
+          "label": "inputs.input2",
+          "name": "inputs.input2",
+          "shape": 7,
+          "type": "*",
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "label": "list",
+          "name": "list",
+          "shape": 6,
+          "type": "*",
+          "slot_index": 0,
+          "links": [
+            158
+          ]
+        }
+      ],
+      "title": "初始状态 | 正向 / 负向",
+      "color": "#432",
+      "bgcolor": "#653"
+    },
+    {
+      "id": 103,
+      "type": "StartLoop",
+      "pos": [
+        519.9297928518072,
+        1349.9825534852573
+      ],
+      "size": [
+        289.177734375,
+        236
+      ],
+      "flags": {},
+      "order": 43,
+      "mode": 0,
+      "showAdvanced": true,
+      "properties": {
+        "Node name for S&R": "StartLoop",
+        "widget_ue_connectable": {}
+      },
+      "inputs": [
+        {
+          "label": "mode",
+          "name": "mode",
+          "type": "COMFY_DYNAMICCOMBO_V3",
+          "widget": {
+            "name": "mode"
+          },
+          "link": null
+        },
+        {
+          "label": "cache_iterations",
+          "name": "cache_iterations",
+          "type": "BOOLEAN",
+          "widget": {
+            "name": "cache_iterations"
+          },
+          "link": null
+        },
+        {
+          "label": "parent_iteration",
+          "name": "parent_iteration",
+          "shape": 7,
+          "type": "INT",
+          "link": null
+        },
+        {
+          "label": "initial_iteration_value",
+          "name": "initial_iteration_value",
+          "shape": 7,
+          "type": "*",
+          "link": 158
+        }
+      ],
+      "outputs": [
+        {
+          "label": "iteration_index",
+          "name": "iteration_index",
+          "type": "INT",
+          "slot_index": 0,
+          "links": [
+            168
+          ]
+        },
+        {
+          "label": "is_first",
+          "name": "is_first",
+          "type": "BOOLEAN",
+          "slot_index": 1,
+          "links": [
+            163
+          ]
+        },
+        {
+          "label": "is_last",
+          "name": "is_last",
+          "type": "BOOLEAN",
+          "slot_index": 2,
+          "links": []
+        },
+        {
+          "label": "list_item",
+          "name": "list_item",
+          "type": "*",
+          "slot_index": 3,
+          "links": []
+        },
+        {
+          "label": "current_iteration_value",
+          "name": "current_iteration_value",
+          "type": "*",
+          "slot_index": 4,
+          "links": [
+            159,
+            160,
+            161
+          ]
+        }
+      ],
+      "title": "原生自修正 | 最大迭代次数",
+      "widgets_values": [
+        "simple",
+        5,
+        false
+      ],
+      "widgets_values_named": {
+        "mode": "simple",
+        "mode.num_iterations": 5,
+        "cache_iterations": false
+      },
+      "color": "#322",
+      "bgcolor": "#533"
+    },
+    {
+      "id": 104,
+      "type": "GetItemFromList",
+      "pos": [
+        870,
+        1190
+      ],
+      "size": [
+        280,
+        90
+      ],
+      "flags": {},
+      "order": 49,
+      "mode": 0,
+      "properties": {
+        "Node name for S&R": "GetItemFromList",
+        "widget_ue_connectable": {}
+      },
+      "inputs": [
+        {
+          "label": "list",
+          "name": "list",
+          "type": "*",
+          "link": 159
+        },
+        {
+          "label": "index",
+          "name": "index",
+          "type": "INT",
+          "widget": {
+            "name": "index"
+          },
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "label": "*",
+          "name": "*",
+          "type": "*",
+          "slot_index": 0,
+          "links": [
+            164
+          ]
+        }
+      ],
+      "title": "循环状态 | 正向",
+      "widgets_values": [
+        0
+      ],
+      "widgets_values_named": {
+        "index": 0
+      },
+      "color": "#432",
+      "bgcolor": "#653"
+    },
+    {
+      "id": 105,
+      "type": "GetItemFromList",
+      "pos": [
+        870,
+        1325
+      ],
+      "size": [
+        280,
+        90
+      ],
+      "flags": {},
+      "order": 50,
+      "mode": 0,
+      "properties": {
+        "Node name for S&R": "GetItemFromList",
+        "widget_ue_connectable": {}
+      },
+      "inputs": [
+        {
+          "label": "list",
+          "name": "list",
+          "type": "*",
+          "link": 160
+        },
+        {
+          "label": "index",
+          "name": "index",
+          "type": "INT",
+          "widget": {
+            "name": "index"
+          },
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "label": "*",
+          "name": "*",
+          "type": "*",
+          "slot_index": 0,
+          "links": [
+            166
+          ]
+        }
+      ],
+      "title": "循环状态 | 负向",
+      "widgets_values": [
+        1
+      ],
+      "widgets_values_named": {
+        "index": 1
+      },
+      "color": "#432",
+      "bgcolor": "#653"
+    },
+    {
+      "id": 106,
+      "type": "GetItemFromList",
+      "pos": [
+        874.0140751167763,
+        1476.0561320314166
+      ],
+      "size": [
+        280,
+        90
+      ],
+      "flags": {},
+      "order": 51,
+      "mode": 0,
+      "properties": {
+        "Node name for S&R": "GetItemFromList",
+        "widget_ue_connectable": {}
+      },
+      "inputs": [
+        {
+          "label": "list",
+          "name": "list",
+          "type": "*",
+          "link": 161
+        },
+        {
+          "label": "index",
+          "name": "index",
+          "type": "INT",
+          "widget": {
+            "name": "index"
+          },
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "label": "*",
+          "name": "*",
+          "type": "*",
+          "slot_index": 0,
+          "links": [
+            162
+          ]
+        }
+      ],
+      "title": "循环状态 | 上一轮 latent",
+      "widgets_values": [
+        2
+      ],
+      "widgets_values_named": {
+        "index": 2
+      },
+      "color": "#323",
+      "bgcolor": "#535"
+    },
+    {
+      "id": 107,
+      "type": "ComfySwitchNode",
+      "pos": [
+        870,
+        1595
+      ],
+      "size": [
+        290,
+        105
+      ],
+      "flags": {},
+      "order": 54,
+      "mode": 0,
+      "properties": {
+        "Node name for S&R": "ComfySwitchNode",
+        "widget_ue_connectable": {
+          "switch": true
+        }
+      },
+      "inputs": [
+        {
+          "label": "switch",
+          "name": "switch",
+          "type": "BOOLEAN",
+          "widget": {
+            "name": "switch"
+          },
+          "link": 163
+        },
+        {
+          "label": "on_false",
+          "name": "on_false",
+          "shape": 7,
+          "type": "*",
+          "link": 162
+        },
+        {
+          "label": "on_true",
+          "name": "on_true",
+          "shape": 7,
+          "type": "*",
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "label": "output",
+          "name": "output",
+          "type": "*",
+          "slot_index": 0,
+          "links": [
+            167
+          ]
+        }
+      ],
+      "title": "首轮无 latent | 后续传入上一轮",
+      "widgets_values": [
+        false
+      ],
+      "widgets_values_named": {
+        "switch": false
+      },
+      "color": "#323",
+      "bgcolor": "#535"
+    },
+    {
+      "id": 108,
+      "type": "SenseNovaConditioning",
+      "pos": [
+        1210,
+        1340
+      ],
+      "size": [
+        340,
+        165
+      ],
+      "flags": {},
+      "order": 60,
+      "mode": 0,
+      "properties": {
+        "Node name for S&R": "SenseNovaConditioning",
+        "widget_ue_connectable": {}
+      },
+      "inputs": [
+        {
+          "label": "conditioning",
+          "name": "conditioning",
+          "type": "CONDITIONING",
+          "link": 164
+        },
+        {
+          "label": "task",
+          "name": "task",
+          "type": "COMFY_DYNAMICCOMBO_V3",
+          "widget": {
+            "name": "task"
+          },
+          "link": null
+        },
+        {
+          "name": "task.samples",
+          "shape": 7,
+          "type": "LATENT",
+          "link": 167
+        },
+        {
+          "label": "max_tokens",
+          "name": "max_tokens",
+          "type": "INT",
+          "widget": {
+            "name": "max_tokens"
+          },
+          "link": null
+        },
+        {
+          "label": "clip",
+          "name": "clip",
+          "shape": 7,
+          "type": "CLIP",
+          "link": 165
+        },
+        {
+          "label": "negative",
+          "name": "negative",
+          "shape": 7,
+          "type": "CONDITIONING",
+          "link": 166
+        }
+      ],
+      "outputs": [
+        {
+          "label": "conditioning",
+          "name": "conditioning",
+          "type": "CONDITIONING",
+          "slot_index": 0,
+          "links": [
+            171,
+            179
+          ]
+        },
+        {
+          "label": "generated_text",
+          "name": "generated_text",
+          "type": "STRING",
+          "slot_index": 1,
+          "links": [
+            184
+          ]
+        },
+        {
+          "label": "negative",
+          "name": "negative",
+          "type": "CONDITIONING",
+          "slot_index": 2,
+          "links": [
+            172,
+            180
+          ]
+        },
+        {
+          "label": "image_requested",
+          "name": "image_requested",
+          "type": "BOOLEAN",
+          "slot_index": 3,
+          "links": [
+            178
+          ]
+        }
+      ],
+      "title": "SenseNova | 原生自修正",
+      "widgets_values": [
+        "self-correction",
+        1024
+      ],
+      "widgets_values_named": {
+        "task": "self-correction",
+        "max_tokens": 1024
+      },
+      "color": "#432",
+      "bgcolor": "#653"
+    },
+    {
+      "id": 109,
+      "type": "ComfyMathExpression",
+      "pos": [
+        1210,
+        1190
+      ],
+      "size": [
+        340,
+        168
+      ],
+      "flags": {},
+      "order": 48,
+      "mode": 0,
+      "properties": {
+        "Node name for S&R": "ComfyMathExpression",
+        "widget_ue_connectable": {}
+      },
+      "inputs": [
+        {
+          "label": "expression",
+          "name": "expression",
+          "type": "STRING",
+          "widget": {
+            "name": "expression"
+          },
+          "link": null
+        },
+        {
+          "name": "values",
+          "type": "COMFY_AUTOGROW_V3",
+          "link": null
+        },
+        {
+          "label": "values.a",
+          "name": "values.a",
+          "shape": 7,
+          "type": "FLOAT,INT,BOOLEAN",
+          "link": 168
+        },
+        {
+          "label": "values.b",
+          "name": "values.b",
+          "shape": 7,
+          "type": "FLOAT,INT,BOOLEAN",
+          "link": 169
+        },
+        {
+          "label": "values.c",
+          "name": "values.c",
+          "shape": 7,
+          "type": "FLOAT,INT,BOOLEAN",
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "label": "FLOAT",
+          "name": "FLOAT",
+          "type": "FLOAT",
+          "slot_index": 0,
+          "links": []
+        },
+        {
+          "label": "INT",
+          "name": "INT",
+          "type": "INT",
+          "slot_index": 1,
+          "links": [
+            174
+          ]
+        },
+        {
+          "label": "BOOL",
+          "name": "BOOL",
+          "type": "BOOLEAN",
+          "slot_index": 2,
+          "links": []
+        }
+      ],
+      "title": "每轮种子 | seed + iteration",
+      "widgets_values": [
+        "a + b"
+      ],
+      "widgets_values_named": {
+        "expression": "a + b"
+      }
+    },
+    {
+      "id": 110,
+      "type": "KSampler",
+      "pos": [
+        1595.8532107847673,
+        1196.6347305014756
+      ],
+      "size": [
+        320,
+        300
+      ],
+      "flags": {},
+      "order": 63,
+      "mode": 0,
+      "properties": {
+        "Node name for S&R": "KSampler",
+        "widget_ue_connectable": {
+          "seed": true,
+          "cfg": true,
+          "steps": true
+        }
+      },
+      "inputs": [
+        {
+          "label": "model",
+          "name": "model",
+          "type": "MODEL",
+          "link": 170
+        },
+        {
+          "label": "seed",
+          "name": "seed",
+          "type": "INT",
+          "widget": {
+            "name": "seed"
+          },
+          "link": 174
+        },
+        {
+          "label": "steps",
+          "name": "steps",
+          "type": "INT",
+          "widget": {
+            "name": "steps"
+          },
+          "link": 175
+        },
+        {
+          "label": "cfg",
+          "name": "cfg",
+          "type": "FLOAT",
+          "widget": {
+            "name": "cfg"
+          },
+          "link": 176
+        },
+        {
+          "label": "sampler_name",
+          "name": "sampler_name",
+          "type": "COMBO",
+          "widget": {
+            "name": "sampler_name"
+          },
+          "link": null
+        },
+        {
+          "label": "scheduler",
+          "name": "scheduler",
+          "type": "COMBO",
+          "widget": {
+            "name": "scheduler"
+          },
+          "link": null
+        },
+        {
+          "label": "positive",
+          "name": "positive",
+          "type": "CONDITIONING",
+          "link": 171
+        },
+        {
+          "label": "negative",
+          "name": "negative",
+          "type": "CONDITIONING",
+          "link": 172
+        },
+        {
+          "label": "latent_image",
+          "name": "latent_image",
+          "type": "LATENT",
+          "link": 173
+        },
+        {
+          "label": "denoise",
+          "name": "denoise",
+          "type": "FLOAT",
+          "widget": {
+            "name": "denoise"
+          },
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "label": "LATENT",
+          "name": "LATENT",
+          "type": "LATENT",
+          "slot_index": 0,
+          "links": [
+            177
+          ]
+        }
+      ],
+      "title": "原生自修正 | 循环采样",
+      "widgets_values": [
+        493925496392934,
+        "fixed",
+        8,
+        1,
+        "euler",
+        "simple",
+        1
+      ],
+      "widgets_values_named": {
+        "seed": 493925496392934,
+        "control_after_generate": "fixed",
+        "steps": 8,
+        "cfg": 1,
+        "sampler_name": "euler",
+        "scheduler": "simple",
+        "denoise": 1
+      }
+    },
+    {
+      "id": 111,
+      "type": "ComfySwitchNode",
+      "pos": [
+        1609.788452178801,
+        1549.895495553194
+      ],
+      "size": [
+        290,
+        105
+      ],
+      "flags": {},
+      "order": 65,
+      "mode": 0,
+      "properties": {
+        "Node name for S&R": "ComfySwitchNode",
+        "widget_ue_connectable": {
+          "switch": true
+        }
+      },
+      "inputs": [
+        {
+          "label": "switch",
+          "name": "switch",
+          "type": "BOOLEAN",
+          "widget": {
+            "name": "switch"
+          },
+          "link": 178
+        },
+        {
+          "label": "on_false",
+          "name": "on_false",
+          "shape": 7,
+          "type": "LATENT",
+          "link": null
+        },
+        {
+          "label": "on_true",
+          "name": "on_true",
+          "shape": 7,
+          "type": "*",
+          "link": 177
+        }
+      ],
+      "outputs": [
+        {
+          "label": "output",
+          "name": "output",
+          "type": "*",
+          "slot_index": 0,
+          "links": [
+            181
+          ]
+        }
+      ],
+      "title": "仅在模型请求出图时采样",
+      "widgets_values": [
+        false
+      ],
+      "widgets_values_named": {
+        "switch": false
+      },
+      "color": "#323",
+      "bgcolor": "#535"
+    },
+    {
+      "id": 112,
+      "type": "CreateList",
+      "pos": [
+        1960.9526876808445,
+        1402.580052907959
+      ],
+      "size": [
+        285,
+        135
+      ],
+      "flags": {},
+      "order": 67,
+      "mode": 0,
+      "properties": {
+        "Node name for S&R": "CreateList",
+        "widget_ue_connectable": {}
+      },
+      "inputs": [
+        {
+          "name": "inputs",
+          "type": "COMFY_AUTOGROW_V3",
+          "link": null
+        },
+        {
+          "label": "inputs.input0",
+          "name": "inputs.input0",
+          "type": "*",
+          "link": 179
+        },
+        {
+          "label": "inputs.input1",
+          "name": "inputs.input1",
+          "shape": 7,
+          "type": "*",
+          "link": 180
+        },
+        {
+          "label": "inputs.input2",
+          "name": "inputs.input2",
+          "shape": 7,
+          "type": "*",
+          "link": 181
+        },
+        {
+          "label": "inputs.input3",
+          "name": "inputs.input3",
+          "shape": 7,
+          "type": "*",
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "label": "list",
+          "name": "list",
+          "shape": 6,
+          "type": "*",
+          "slot_index": 0,
+          "links": [
+            182,
+            183
+          ]
+        }
+      ],
+      "title": "下一轮状态 | 条件 / latent",
+      "color": "#432",
+      "bgcolor": "#653"
+    },
+    {
+      "id": 113,
+      "type": "EndLoop",
+      "pos": [
+        1970,
+        1190
+      ],
+      "size": [
+        285,
+        170
+      ],
+      "flags": {},
+      "order": 69,
+      "mode": 0,
+      "properties": {
+        "Node name for S&R": "EndLoop",
+        "widget_ue_connectable": {}
+      },
+      "inputs": [
+        {
+          "label": "accumulate",
+          "name": "accumulate",
+          "type": "BOOLEAN",
+          "widget": {
+            "name": "accumulate"
+          },
+          "link": null
+        },
+        {
+          "label": "output_value",
+          "name": "output_value",
+          "shape": 7,
+          "type": "*",
+          "link": 182
+        },
+        {
+          "label": "next_iteration_value",
+          "name": "next_iteration_value",
+          "shape": 7,
+          "type": "*",
+          "link": 183
+        },
+        {
+          "name": "terminations",
+          "type": "COMFY_AUTOGROW_V3",
+          "link": null
+        },
+        {
+          "label": "terminations.termination0",
+          "name": "terminations.termination0",
+          "shape": 7,
+          "type": "*",
+          "link": 184
+        },
+        {
+          "label": "terminations.termination1",
+          "name": "terminations.termination1",
+          "shape": 7,
+          "type": "*",
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "label": "outputs",
+          "name": "outputs",
+          "shape": 6,
+          "type": "*",
+          "slot_index": 0,
+          "links": [
+            185,
+            186
+          ]
+        }
+      ],
+      "title": "结束循环 | 官方文本终止条件",
+      "widgets_values": [
+        false
+      ],
+      "widgets_values_named": {
+        "accumulate": false
+      },
+      "color": "#322",
+      "bgcolor": "#533"
+    },
+    {
+      "id": 114,
+      "type": "GetItemFromList",
+      "pos": [
+        2310,
+        1190
+      ],
+      "size": [
+        280,
+        90
+      ],
+      "flags": {},
+      "order": 71,
+      "mode": 0,
+      "properties": {
+        "Node name for S&R": "GetItemFromList",
+        "widget_ue_connectable": {}
+      },
+      "inputs": [
+        {
+          "label": "list",
+          "name": "list",
+          "type": "*",
+          "link": 185
+        },
+        {
+          "label": "index",
+          "name": "index",
+          "type": "INT",
+          "widget": {
+            "name": "index"
+          },
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "label": "*",
+          "name": "*",
+          "type": "*",
+          "slot_index": 0,
+          "links": [
+            188
+          ]
+        }
+      ],
+      "title": "最终条件",
+      "widgets_values": [
+        0
+      ],
+      "widgets_values_named": {
+        "index": 0
+      },
+      "color": "#432",
+      "bgcolor": "#653"
+    },
+    {
+      "id": 115,
+      "type": "GetItemFromList",
+      "pos": [
+        2310,
+        1325
+      ],
+      "size": [
+        280,
+        90
+      ],
+      "flags": {},
+      "order": 72,
+      "mode": 0,
+      "properties": {
+        "Node name for S&R": "GetItemFromList",
+        "widget_ue_connectable": {}
+      },
+      "inputs": [
+        {
+          "label": "list",
+          "name": "list",
+          "type": "*",
+          "link": 186
+        },
+        {
+          "label": "index",
+          "name": "index",
+          "type": "INT",
+          "widget": {
+            "name": "index"
+          },
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "label": "*",
+          "name": "*",
+          "type": "*",
+          "slot_index": 0,
+          "links": [
+            189
+          ]
+        }
+      ],
+      "title": "最终 latent",
+      "widgets_values": [
+        2
+      ],
+      "widgets_values_named": {
+        "index": 2
+      },
+      "color": "#323",
+      "bgcolor": "#535"
+    },
+    {
+      "id": 116,
+      "type": "SenseNovaInterleaveDecode",
+      "pos": [
+        2621.89812572226,
+        1209.191498643468
+      ],
+      "size": [
+        340,
+        125
+      ],
+      "flags": {},
+      "order": 74,
+      "mode": 0,
+      "properties": {
+        "Node name for S&R": "SenseNovaInterleaveDecode",
+        "widget_ue_connectable": {}
+      },
+      "inputs": [
+        {
+          "label": "clip",
+          "name": "clip",
+          "type": "CLIP",
+          "link": 187
+        },
+        {
+          "label": "conditioning",
+          "name": "conditioning",
+          "type": "CONDITIONING",
+          "link": 188
+        },
+        {
+          "label": "samples",
+          "name": "samples",
+          "shape": 7,
+          "type": "LATENT",
+          "link": 189
+        }
+      ],
+      "outputs": [
+        {
+          "label": "text",
+          "name": "text",
+          "type": "STRING",
+          "slot_index": 0,
+          "links": []
+        },
+        {
+          "label": "images",
+          "name": "images",
+          "shape": 6,
+          "type": "IMAGE",
+          "slot_index": 1,
+          "links": [
+            191
+          ]
+        },
+        {
+          "label": "thinking",
+          "name": "thinking",
+          "type": "STRING",
+          "slot_index": 2,
+          "links": []
+        }
+      ],
+      "title": "SenseNova | 原生交错解码",
+      "color": "#432",
+      "bgcolor": "#653"
+    },
+    {
+      "id": 117,
+      "type": "ComfySwitchNode",
+      "pos": [
+        2080,
+        530
+      ],
+      "size": [
+        290,
+        105
+      ],
+      "flags": {},
+      "order": 77,
+      "mode": 0,
+      "properties": {
+        "Node name for S&R": "ComfySwitchNode",
+        "widget_ue_connectable": {
+          "switch": true
+        }
+      },
+      "inputs": [
+        {
+          "label": "switch",
+          "name": "switch",
+          "type": "BOOLEAN",
+          "widget": {
+            "name": "switch"
+          },
+          "link": 192
+        },
+        {
+          "label": "on_false",
+          "name": "on_false",
+          "shape": 7,
+          "type": "IMAGE",
+          "link": 190
+        },
+        {
+          "label": "on_true",
+          "name": "on_true",
+          "shape": 7,
+          "type": "IMAGE",
+          "link": 191
+        }
+      ],
+      "outputs": [
+        {
+          "label": "output",
+          "name": "output",
+          "type": "*",
+          "slot_index": 0,
+          "links": [
+            193
+          ]
+        }
+      ],
+      "title": "输出 | 普通 / 原生自修正",
+      "widgets_values": [
+        false
+      ],
+      "widgets_values_named": {
+        "switch": false
+      },
+      "color": "#323",
+      "bgcolor": "#535"
+    },
+    {
+      "id": 118,
+      "type": "PrimitiveInt",
+      "pos": [
+        835,
+        2720
+      ],
+      "size": [
+        290,
+        85
+      ],
+      "flags": {},
+      "order": 20,
+      "mode": 2,
+      "properties": {
+        "Node name for S&R": "PrimitiveInt",
+        "widget_ue_connectable": {}
+      },
+      "inputs": [
+        {
+          "label": "value",
+          "name": "value",
+          "type": "INT",
+          "widget": {
+            "name": "value"
+          },
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "label": "INT",
+          "name": "INT",
+          "type": "INT",
+          "slot_index": 0,
+          "links": [
+            194,
+            208
+          ]
+        }
+      ],
+      "title": "随机种子 | 普通与自修正共用",
+      "widgets_values": [
+        522886924311588,
+        "randomize"
+      ],
+      "widgets_values_named": {
+        "value": 522886924311588,
+        "control_after_generate": "randomize"
+      }
+    },
+    {
+      "id": 119,
+      "type": "CreateList",
+      "pos": [
+        540,
+        3000
+      ],
+      "size": [
+        285,
+        110
+      ],
+      "flags": {},
+      "order": 47,
+      "mode": 2,
+      "properties": {
+        "Node name for S&R": "CreateList",
+        "widget_ue_connectable": {}
+      },
+      "inputs": [
+        {
+          "name": "inputs",
+          "type": "COMFY_AUTOGROW_V3",
+          "link": null
+        },
+        {
+          "label": "inputs.input0",
+          "name": "inputs.input0",
+          "type": "*",
+          "link": 195
+        },
+        {
+          "label": "inputs.input1",
+          "name": "inputs.input1",
+          "shape": 7,
+          "type": "*",
+          "link": 196
+        },
+        {
+          "label": "inputs.input2",
+          "name": "inputs.input2",
+          "shape": 7,
+          "type": "*",
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "label": "list",
+          "name": "list",
+          "shape": 6,
+          "type": "*",
+          "slot_index": 0,
+          "links": [
+            197
+          ]
+        }
+      ],
+      "title": "初始状态 | 正向 / 负向",
+      "color": "#432",
+      "bgcolor": "#653"
+    },
+    {
+      "id": 120,
+      "type": "StartLoop",
+      "pos": [
+        540,
+        3165
+      ],
+      "size": [
+        289.177734375,
+        236
+      ],
+      "flags": {},
+      "order": 53,
+      "mode": 2,
+      "showAdvanced": true,
+      "properties": {
+        "Node name for S&R": "StartLoop",
+        "widget_ue_connectable": {}
+      },
+      "inputs": [
+        {
+          "label": "mode",
+          "name": "mode",
+          "type": "COMFY_DYNAMICCOMBO_V3",
+          "widget": {
+            "name": "mode"
+          },
+          "link": null
+        },
+        {
+          "label": "cache_iterations",
+          "name": "cache_iterations",
+          "type": "BOOLEAN",
+          "widget": {
+            "name": "cache_iterations"
+          },
+          "link": null
+        },
+        {
+          "label": "parent_iteration",
+          "name": "parent_iteration",
+          "shape": 7,
+          "type": "INT",
+          "link": null
+        },
+        {
+          "label": "initial_iteration_value",
+          "name": "initial_iteration_value",
+          "shape": 7,
+          "type": "*",
+          "link": 197
+        }
+      ],
+      "outputs": [
+        {
+          "label": "iteration_index",
+          "name": "iteration_index",
+          "type": "INT",
+          "slot_index": 0,
+          "links": [
+            207
+          ]
+        },
+        {
+          "label": "is_first",
+          "name": "is_first",
+          "type": "BOOLEAN",
+          "slot_index": 1,
+          "links": [
+            202
+          ]
+        },
+        {
+          "label": "is_last",
+          "name": "is_last",
+          "type": "BOOLEAN",
+          "slot_index": 2,
+          "links": []
+        },
+        {
+          "label": "list_item",
+          "name": "list_item",
+          "type": "*",
+          "slot_index": 3,
+          "links": []
+        },
+        {
+          "label": "current_iteration_value",
+          "name": "current_iteration_value",
+          "type": "*",
+          "slot_index": 4,
+          "links": [
+            198,
+            199,
+            200
+          ]
+        }
+      ],
+      "title": "原生自修正 | 最大迭代次数",
+      "widgets_values": [
+        "simple",
+        5,
+        false
+      ],
+      "widgets_values_named": {
+        "mode": "simple",
+        "mode.num_iterations": 5,
+        "cache_iterations": false
+      },
+      "color": "#322",
+      "bgcolor": "#533"
+    },
+    {
+      "id": 121,
+      "type": "GetItemFromList",
+      "pos": [
+        870,
+        3000
+      ],
+      "size": [
+        280,
+        90
+      ],
+      "flags": {},
+      "order": 57,
+      "mode": 2,
+      "properties": {
+        "Node name for S&R": "GetItemFromList",
+        "widget_ue_connectable": {}
+      },
+      "inputs": [
+        {
+          "label": "list",
+          "name": "list",
+          "type": "*",
+          "link": 198
+        },
+        {
+          "label": "index",
+          "name": "index",
+          "type": "INT",
+          "widget": {
+            "name": "index"
+          },
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "label": "*",
+          "name": "*",
+          "type": "*",
+          "slot_index": 0,
+          "links": [
+            203
+          ]
+        }
+      ],
+      "title": "循环状态 | 正向",
+      "widgets_values": [
+        0
+      ],
+      "widgets_values_named": {
+        "index": 0
+      },
+      "color": "#432",
+      "bgcolor": "#653"
+    },
+    {
+      "id": 122,
+      "type": "GetItemFromList",
+      "pos": [
+        870,
+        3135
+      ],
+      "size": [
+        280,
+        90
+      ],
+      "flags": {},
+      "order": 58,
+      "mode": 2,
+      "properties": {
+        "Node name for S&R": "GetItemFromList",
+        "widget_ue_connectable": {}
+      },
+      "inputs": [
+        {
+          "label": "list",
+          "name": "list",
+          "type": "*",
+          "link": 199
+        },
+        {
+          "label": "index",
+          "name": "index",
+          "type": "INT",
+          "widget": {
+            "name": "index"
+          },
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "label": "*",
+          "name": "*",
+          "type": "*",
+          "slot_index": 0,
+          "links": [
+            205
+          ]
+        }
+      ],
+      "title": "循环状态 | 负向",
+      "widgets_values": [
+        1
+      ],
+      "widgets_values_named": {
+        "index": 1
+      },
+      "color": "#432",
+      "bgcolor": "#653"
+    },
+    {
+      "id": 123,
+      "type": "GetItemFromList",
+      "pos": [
+        870,
+        3270
+      ],
+      "size": [
+        280,
+        90
+      ],
+      "flags": {},
+      "order": 59,
+      "mode": 2,
+      "properties": {
+        "Node name for S&R": "GetItemFromList",
+        "widget_ue_connectable": {}
+      },
+      "inputs": [
+        {
+          "label": "list",
+          "name": "list",
+          "type": "*",
+          "link": 200
+        },
+        {
+          "label": "index",
+          "name": "index",
+          "type": "INT",
+          "widget": {
+            "name": "index"
+          },
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "label": "*",
+          "name": "*",
+          "type": "*",
+          "slot_index": 0,
+          "links": [
+            201
+          ]
+        }
+      ],
+      "title": "循环状态 | 上一轮 latent",
+      "widgets_values": [
+        2
+      ],
+      "widgets_values_named": {
+        "index": 2
+      },
+      "color": "#323",
+      "bgcolor": "#535"
+    },
+    {
+      "id": 124,
+      "type": "ComfySwitchNode",
+      "pos": [
+        870,
+        3405
+      ],
+      "size": [
+        290,
+        105
+      ],
+      "flags": {},
+      "order": 62,
+      "mode": 2,
+      "properties": {
+        "Node name for S&R": "ComfySwitchNode",
+        "widget_ue_connectable": {
+          "switch": true
+        }
+      },
+      "inputs": [
+        {
+          "label": "switch",
+          "name": "switch",
+          "type": "BOOLEAN",
+          "widget": {
+            "name": "switch"
+          },
+          "link": 202
+        },
+        {
+          "label": "on_false",
+          "name": "on_false",
+          "shape": 7,
+          "type": "*",
+          "link": 201
+        },
+        {
+          "label": "on_true",
+          "name": "on_true",
+          "shape": 7,
+          "type": "*",
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "label": "output",
+          "name": "output",
+          "type": "*",
+          "slot_index": 0,
+          "links": [
+            206
+          ]
+        }
+      ],
+      "title": "首轮无 latent | 后续传入上一轮",
+      "widgets_values": [
+        false
+      ],
+      "widgets_values_named": {
+        "switch": false
+      },
+      "color": "#323",
+      "bgcolor": "#535"
+    },
+    {
+      "id": 125,
+      "type": "SenseNovaConditioning",
+      "pos": [
+        1210,
+        3150
+      ],
+      "size": [
+        340,
+        165
+      ],
+      "flags": {},
+      "order": 64,
+      "mode": 2,
+      "properties": {
+        "Node name for S&R": "SenseNovaConditioning",
+        "widget_ue_connectable": {}
+      },
+      "inputs": [
+        {
+          "label": "conditioning",
+          "name": "conditioning",
+          "type": "CONDITIONING",
+          "link": 203
+        },
+        {
+          "label": "task",
+          "name": "task",
+          "type": "COMFY_DYNAMICCOMBO_V3",
+          "widget": {
+            "name": "task"
+          },
+          "link": null
+        },
+        {
+          "name": "task.samples",
+          "shape": 7,
+          "type": "LATENT",
+          "link": 206
+        },
+        {
+          "label": "max_tokens",
+          "name": "max_tokens",
+          "type": "INT",
+          "widget": {
+            "name": "max_tokens"
+          },
+          "link": null
+        },
+        {
+          "label": "clip",
+          "name": "clip",
+          "shape": 7,
+          "type": "CLIP",
+          "link": 204
+        },
+        {
+          "label": "negative",
+          "name": "negative",
+          "shape": 7,
+          "type": "CONDITIONING",
+          "link": 205
+        }
+      ],
+      "outputs": [
+        {
+          "label": "conditioning",
+          "name": "conditioning",
+          "type": "CONDITIONING",
+          "slot_index": 0,
+          "links": [
+            210,
+            218
+          ]
+        },
+        {
+          "label": "generated_text",
+          "name": "generated_text",
+          "type": "STRING",
+          "slot_index": 1,
+          "links": [
+            223
+          ]
+        },
+        {
+          "label": "negative",
+          "name": "negative",
+          "type": "CONDITIONING",
+          "slot_index": 2,
+          "links": [
+            211,
+            219
+          ]
+        },
+        {
+          "label": "image_requested",
+          "name": "image_requested",
+          "type": "BOOLEAN",
+          "slot_index": 3,
+          "links": [
+            217
+          ]
+        }
+      ],
+      "title": "SenseNova | 原生自修正",
+      "widgets_values": [
+        "self-correction",
+        1024
+      ],
+      "widgets_values_named": {
+        "task": "self-correction",
+        "max_tokens": 1024
+      },
+      "color": "#432",
+      "bgcolor": "#653"
+    },
+    {
+      "id": 126,
+      "type": "ComfyMathExpression",
+      "pos": [
+        1210,
+        3000
+      ],
+      "size": [
+        340,
+        168
+      ],
+      "flags": {},
+      "order": 56,
+      "mode": 2,
+      "properties": {
+        "Node name for S&R": "ComfyMathExpression",
+        "widget_ue_connectable": {}
+      },
+      "inputs": [
+        {
+          "label": "expression",
+          "name": "expression",
+          "type": "STRING",
+          "widget": {
+            "name": "expression"
+          },
+          "link": null
+        },
+        {
+          "name": "values",
+          "type": "COMFY_AUTOGROW_V3",
+          "link": null
+        },
+        {
+          "label": "values.a",
+          "name": "values.a",
+          "shape": 7,
+          "type": "FLOAT,INT,BOOLEAN",
+          "link": 207
+        },
+        {
+          "label": "values.b",
+          "name": "values.b",
+          "shape": 7,
+          "type": "FLOAT,INT,BOOLEAN",
+          "link": 208
+        },
+        {
+          "label": "values.c",
+          "name": "values.c",
+          "shape": 7,
+          "type": "FLOAT,INT,BOOLEAN",
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "label": "FLOAT",
+          "name": "FLOAT",
+          "type": "FLOAT",
+          "slot_index": 0,
+          "links": []
+        },
+        {
+          "label": "INT",
+          "name": "INT",
+          "type": "INT",
+          "slot_index": 1,
+          "links": [
+            213
+          ]
+        },
+        {
+          "label": "BOOL",
+          "name": "BOOL",
+          "type": "BOOLEAN",
+          "slot_index": 2,
+          "links": []
+        }
+      ],
+      "title": "每轮种子 | seed + iteration",
+      "widgets_values": [
+        "a + b"
+      ],
+      "widgets_values_named": {
+        "expression": "a + b"
+      }
+    },
+    {
+      "id": 127,
+      "type": "KSampler",
+      "pos": [
+        1600,
+        3000
+      ],
+      "size": [
+        320,
+        300
+      ],
+      "flags": {},
+      "order": 66,
+      "mode": 2,
+      "properties": {
+        "Node name for S&R": "KSampler",
+        "widget_ue_connectable": {
+          "seed": true,
+          "cfg": true,
+          "steps": true
+        }
+      },
+      "inputs": [
+        {
+          "label": "model",
+          "name": "model",
+          "type": "MODEL",
+          "link": 209
+        },
+        {
+          "label": "seed",
+          "name": "seed",
+          "type": "INT",
+          "widget": {
+            "name": "seed"
+          },
+          "link": 213
+        },
+        {
+          "label": "steps",
+          "name": "steps",
+          "type": "INT",
+          "widget": {
+            "name": "steps"
+          },
+          "link": 214
+        },
+        {
+          "label": "cfg",
+          "name": "cfg",
+          "type": "FLOAT",
+          "widget": {
+            "name": "cfg"
+          },
+          "link": 215
+        },
+        {
+          "label": "sampler_name",
+          "name": "sampler_name",
+          "type": "COMBO",
+          "widget": {
+            "name": "sampler_name"
+          },
+          "link": null
+        },
+        {
+          "label": "scheduler",
+          "name": "scheduler",
+          "type": "COMBO",
+          "widget": {
+            "name": "scheduler"
+          },
+          "link": null
+        },
+        {
+          "label": "positive",
+          "name": "positive",
+          "type": "CONDITIONING",
+          "link": 210
+        },
+        {
+          "label": "negative",
+          "name": "negative",
+          "type": "CONDITIONING",
+          "link": 211
+        },
+        {
+          "label": "latent_image",
+          "name": "latent_image",
+          "type": "LATENT",
+          "link": 212
+        },
+        {
+          "label": "denoise",
+          "name": "denoise",
+          "type": "FLOAT",
+          "widget": {
+            "name": "denoise"
+          },
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "label": "LATENT",
+          "name": "LATENT",
+          "type": "LATENT",
+          "slot_index": 0,
+          "links": [
+            216
+          ]
+        }
+      ],
+      "title": "原生自修正 | 循环采样",
+      "widgets_values": [
+        5969619217414,
+        "fixed",
+        8,
+        1,
+        "euler",
+        "simple",
+        1
+      ],
+      "widgets_values_named": {
+        "seed": 5969619217414,
+        "control_after_generate": "fixed",
+        "steps": 8,
+        "cfg": 1,
+        "sampler_name": "euler",
+        "scheduler": "simple",
+        "denoise": 1
+      }
+    },
+    {
+      "id": 128,
+      "type": "ComfySwitchNode",
+      "pos": [
+        1600,
+        3345
+      ],
+      "size": [
+        290,
+        105
+      ],
+      "flags": {},
+      "order": 68,
+      "mode": 2,
+      "properties": {
+        "Node name for S&R": "ComfySwitchNode",
+        "widget_ue_connectable": {
+          "switch": true
+        }
+      },
+      "inputs": [
+        {
+          "label": "switch",
+          "name": "switch",
+          "type": "BOOLEAN",
+          "widget": {
+            "name": "switch"
+          },
+          "link": 217
+        },
+        {
+          "label": "on_false",
+          "name": "on_false",
+          "shape": 7,
+          "type": "LATENT",
+          "link": null
+        },
+        {
+          "label": "on_true",
+          "name": "on_true",
+          "shape": 7,
+          "type": "*",
+          "link": 216
+        }
+      ],
+      "outputs": [
+        {
+          "label": "output",
+          "name": "output",
+          "type": "*",
+          "slot_index": 0,
+          "links": [
+            220
+          ]
+        }
+      ],
+      "title": "仅在模型请求出图时采样",
+      "widgets_values": [
+        false
+      ],
+      "widgets_values_named": {
+        "switch": false
+      },
+      "color": "#323",
+      "bgcolor": "#535"
+    },
+    {
+      "id": 129,
+      "type": "CreateList",
+      "pos": [
+        1970,
+        3245
+      ],
+      "size": [
+        285,
+        135
+      ],
+      "flags": {},
+      "order": 70,
+      "mode": 2,
+      "properties": {
+        "Node name for S&R": "CreateList",
+        "widget_ue_connectable": {}
+      },
+      "inputs": [
+        {
+          "name": "inputs",
+          "type": "COMFY_AUTOGROW_V3",
+          "link": null
+        },
+        {
+          "label": "inputs.input0",
+          "name": "inputs.input0",
+          "type": "*",
+          "link": 218
+        },
+        {
+          "label": "inputs.input1",
+          "name": "inputs.input1",
+          "shape": 7,
+          "type": "*",
+          "link": 219
+        },
+        {
+          "label": "inputs.input2",
+          "name": "inputs.input2",
+          "shape": 7,
+          "type": "*",
+          "link": 220
+        },
+        {
+          "label": "inputs.input3",
+          "name": "inputs.input3",
+          "shape": 7,
+          "type": "*",
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "label": "list",
+          "name": "list",
+          "shape": 6,
+          "type": "*",
+          "slot_index": 0,
+          "links": [
+            221,
+            222
+          ]
+        }
+      ],
+      "title": "下一轮状态 | 条件 / latent",
+      "color": "#432",
+      "bgcolor": "#653"
+    },
+    {
+      "id": 130,
+      "type": "EndLoop",
+      "pos": [
+        1970,
+        3000
+      ],
+      "size": [
+        285,
+        170
+      ],
+      "flags": {},
+      "order": 73,
+      "mode": 2,
+      "properties": {
+        "Node name for S&R": "EndLoop",
+        "widget_ue_connectable": {}
+      },
+      "inputs": [
+        {
+          "label": "accumulate",
+          "name": "accumulate",
+          "type": "BOOLEAN",
+          "widget": {
+            "name": "accumulate"
+          },
+          "link": null
+        },
+        {
+          "label": "output_value",
+          "name": "output_value",
+          "shape": 7,
+          "type": "*",
+          "link": 221
+        },
+        {
+          "label": "next_iteration_value",
+          "name": "next_iteration_value",
+          "shape": 7,
+          "type": "*",
+          "link": 222
+        },
+        {
+          "name": "terminations",
+          "type": "COMFY_AUTOGROW_V3",
+          "link": null
+        },
+        {
+          "label": "terminations.termination0",
+          "name": "terminations.termination0",
+          "shape": 7,
+          "type": "*",
+          "link": 223
+        },
+        {
+          "label": "terminations.termination1",
+          "name": "terminations.termination1",
+          "shape": 7,
+          "type": "*",
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "label": "outputs",
+          "name": "outputs",
+          "shape": 6,
+          "type": "*",
+          "slot_index": 0,
+          "links": [
+            224,
+            225
+          ]
+        }
+      ],
+      "title": "结束循环 | 官方文本终止条件",
+      "widgets_values": [
+        false
+      ],
+      "widgets_values_named": {
+        "accumulate": false
+      },
+      "color": "#322",
+      "bgcolor": "#533"
+    },
+    {
+      "id": 131,
+      "type": "GetItemFromList",
+      "pos": [
+        2310,
+        3000
+      ],
+      "size": [
+        280,
+        90
+      ],
+      "flags": {},
+      "order": 75,
+      "mode": 2,
+      "properties": {
+        "Node name for S&R": "GetItemFromList",
+        "widget_ue_connectable": {}
+      },
+      "inputs": [
+        {
+          "label": "list",
+          "name": "list",
+          "type": "*",
+          "link": 224
+        },
+        {
+          "label": "index",
+          "name": "index",
+          "type": "INT",
+          "widget": {
+            "name": "index"
+          },
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "label": "*",
+          "name": "*",
+          "type": "*",
+          "slot_index": 0,
+          "links": [
+            227
+          ]
+        }
+      ],
+      "title": "最终条件",
+      "widgets_values": [
+        0
+      ],
+      "widgets_values_named": {
+        "index": 0
+      },
+      "color": "#432",
+      "bgcolor": "#653"
+    },
+    {
+      "id": 132,
+      "type": "GetItemFromList",
+      "pos": [
+        2310,
+        3135
+      ],
+      "size": [
+        280,
+        90
+      ],
+      "flags": {},
+      "order": 76,
+      "mode": 2,
+      "properties": {
+        "Node name for S&R": "GetItemFromList",
+        "widget_ue_connectable": {}
+      },
+      "inputs": [
+        {
+          "label": "list",
+          "name": "list",
+          "type": "*",
+          "link": 225
+        },
+        {
+          "label": "index",
+          "name": "index",
+          "type": "INT",
+          "widget": {
+            "name": "index"
+          },
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "label": "*",
+          "name": "*",
+          "type": "*",
+          "slot_index": 0,
+          "links": [
+            228
+          ]
+        }
+      ],
+      "title": "最终 latent",
+      "widgets_values": [
+        2
+      ],
+      "widgets_values_named": {
+        "index": 2
+      },
+      "color": "#323",
+      "bgcolor": "#535"
+    },
+    {
+      "id": 133,
+      "type": "SenseNovaInterleaveDecode",
+      "pos": [
+        2650,
+        3000
+      ],
+      "size": [
+        340,
+        125
+      ],
+      "flags": {},
+      "order": 78,
+      "mode": 2,
+      "properties": {
+        "Node name for S&R": "SenseNovaInterleaveDecode",
+        "widget_ue_connectable": {}
+      },
+      "inputs": [
+        {
+          "label": "clip",
+          "name": "clip",
+          "type": "CLIP",
+          "link": 226
+        },
+        {
+          "label": "conditioning",
+          "name": "conditioning",
+          "type": "CONDITIONING",
+          "link": 227
+        },
+        {
+          "label": "samples",
+          "name": "samples",
+          "shape": 7,
+          "type": "LATENT",
+          "link": 228
+        }
+      ],
+      "outputs": [
+        {
+          "label": "text",
+          "name": "text",
+          "type": "STRING",
+          "slot_index": 0,
+          "links": []
+        },
+        {
+          "label": "images",
+          "name": "images",
+          "shape": 6,
+          "type": "IMAGE",
+          "slot_index": 1,
+          "links": [
+            230
+          ]
+        },
+        {
+          "label": "thinking",
+          "name": "thinking",
+          "type": "STRING",
+          "slot_index": 2,
+          "links": []
+        }
+      ],
+      "title": "SenseNova | 原生交错解码",
+      "color": "#432",
+      "bgcolor": "#653"
+    },
+    {
+      "id": 134,
+      "type": "ComfySwitchNode",
+      "pos": [
+        1617.3236089589439,
+        2187.733432289885
+      ],
+      "size": [
+        290,
+        105
+      ],
+      "flags": {},
+      "order": 80,
+      "mode": 2,
+      "properties": {
+        "Node name for S&R": "ComfySwitchNode",
+        "widget_ue_connectable": {
+          "switch": true
+        }
+      },
+      "inputs": [
+        {
+          "label": "switch",
+          "name": "switch",
+          "type": "BOOLEAN",
+          "widget": {
+            "name": "switch"
+          },
+          "link": 231
+        },
+        {
+          "label": "on_false",
+          "name": "on_false",
+          "shape": 7,
+          "type": "IMAGE",
+          "link": 229
+        },
+        {
+          "label": "on_true",
+          "name": "on_true",
+          "shape": 7,
+          "type": "IMAGE",
+          "link": 230
+        }
+      ],
+      "outputs": [
+        {
+          "label": "output",
+          "name": "output",
+          "type": "*",
+          "slot_index": 0,
+          "links": [
+            232
+          ]
+        }
+      ],
+      "title": "输出 | 普通 / 原生自修正",
+      "widgets_values": [
+        false
+      ],
+      "widgets_values_named": {
+        "switch": false
+      },
+      "color": "#323",
+      "bgcolor": "#535"
+    },
+    {
+      "id": 135,
+      "type": "MarkdownNote",
+      "pos": [
+        25,
+        1115
+      ],
+      "size": [
+        470,
+        100
+      ],
+      "flags": {},
+      "order": 21,
+      "mode": 0,
+      "properties": {
+        "widget_ue_connectable": {},
+        "Node name for S&R": "MarkdownNote"
+      },
+      "inputs": [],
+      "outputs": [],
+      "widgets_values": [
+        "**原生自修正循环 →** 顶部对应 Boolean 开启才执行。默认最多 5 次迭代（含首轮），模型可在循环中结束。"
+      ],
+      "widgets_values_named": {
+        "text": "**原生自修正循环 →** 顶部对应 Boolean 开启才执行。默认最多 5 次迭代（含首轮），模型可在循环中结束。"
+      },
+      "color": "#432",
+      "bgcolor": "#653"
+    },
+    {
+      "id": 136,
+      "type": "MarkdownNote",
+      "pos": [
+        25,
+        2925
+      ],
+      "size": [
+        470,
+        100
+      ],
+      "flags": {},
+      "order": 22,
+      "mode": 2,
+      "properties": {
+        "widget_ue_connectable": {},
+        "Node name for S&R": "MarkdownNote"
+      },
+      "inputs": [],
+      "outputs": [],
+      "widgets_values": [
+        "**原生自修正循环 →** 顶部对应 Boolean 开启才执行。默认最多 5 次迭代（含首轮），模型可在循环中结束。"
+      ],
+      "widgets_values_named": {
+        "text": "**原生自修正循环 →** 顶部对应 Boolean 开启才执行。默认最多 5 次迭代（含首轮），模型可在循环中结束。"
+      },
+      "color": "#432",
+      "bgcolor": "#653"
+    },
+    {
+      "id": 137,
+      "type": "ImageConcatMulti",
+      "pos": [
+        2458.210708700378,
+        2164.8740357626984
+      ],
+      "size": [
+        471.7937927246094,
+        210
+      ],
+      "flags": {},
+      "order": 82,
+      "mode": 2,
+      "properties": {
+        "widget_ue_connectable": {}
+      },
+      "inputs": [
+        {
+          "label": "inputcount",
+          "name": "inputcount",
+          "type": "INT",
+          "widget": {
+            "name": "inputcount"
+          },
+          "link": null
+        },
+        {
+          "label": "image_1",
+          "name": "image_1",
+          "type": "IMAGE,MASK",
+          "link": 235
+        },
+        {
+          "label": "direction",
+          "name": "direction",
+          "type": "COMBO",
+          "widget": {
+            "name": "direction"
+          },
+          "link": null
+        },
+        {
+          "label": "match_image_size",
+          "name": "match_image_size",
+          "type": "BOOLEAN",
+          "widget": {
+            "name": "match_image_size"
+          },
+          "link": null
+        },
+        {
+          "label": "image_2",
+          "name": "image_2",
+          "shape": 7,
+          "type": "IMAGE,MASK",
+          "link": 234
+        }
+      ],
+      "outputs": [
+        {
+          "label": "output",
+          "name": "output",
+          "type": "*",
+          "links": [
+            233
+          ]
+        }
+      ],
+      "widgets_values": [
+        2,
+        "right",
+        false,
+        null
+      ],
+      "widgets_values_named": {
+        "inputcount": 2,
+        "direction": "right",
+        "match_image_size": false,
+        "Update inputs": null
+      }
+    },
+    {
+      "id": 138,
+      "type": "SaveImage",
+      "pos": [
+        2488.181877029858,
+        2408.480755018508
+      ],
+      "size": [
+        678.4025268554688,
+        471.4046936035156
+      ],
+      "flags": {},
+      "order": 83,
+      "mode": 2,
+      "properties": {
+        "Node name for S&R": "SaveImage",
+        "widget_ue_connectable": {}
+      },
+      "inputs": [
+        {
+          "label": "images",
+          "name": "images",
+          "type": "IMAGE",
+          "link": 233
+        },
+        {
+          "label": "filename_prefix",
+          "name": "filename_prefix",
+          "type": "STRING",
+          "widget": {
+            "name": "filename_prefix"
+          },
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "label": "image_urls",
+          "name": "image_urls",
+          "type": "STRING",
+          "links": []
+        },
+        {
+          "label": "images",
+          "name": "images",
+          "type": "IMAGE",
+          "links": []
+        }
+      ],
+      "widgets_values": [
+        "ComfyUI"
+      ],
+      "widgets_values_named": {
+        "filename_prefix": "ComfyUI"
+      }
+    },
+    {
+      "id": 139,
+      "type": "Label (rgthree)",
+      "pos": [
+        760.0775152089436,
+        -702.4803466796875
+      ],
+      "size": [
+        2004.4921875,
+        200
+      ],
+      "flags": {
+        "allow_interaction": true
+      },
+      "order": 23,
+      "mode": 0,
+      "properties": {
+        "fontSize": 200,
+        "fontFamily": "Arial",
+        "fontColor": "#ffff00",
+        "textAlign": "left",
+        "backgroundColor": "transparent",
+        "padding": 0,
+        "borderRadius": 0,
+        "widget_ue_connectable": {},
+        "ue_properties": {
+          "widget_ue_connectable": {},
+          "input_ue_unconnectable": {},
+          "version": "7.5.2"
+        },
+        "angle": 0
+      },
+      "inputs": [],
+      "outputs": [],
+      "title": "B站/Youtub：在下鱼酥",
+      "color": "#fff0",
+      "bgcolor": "#fff0"
+    },
+    {
+      "id": 140,
+      "type": "Label (rgthree)",
+      "pos": [
+        762.3236089589436,
+        -451.653564453125
+      ],
+      "size": [
+        2000,
+        200
+      ],
+      "flags": {
+        "allow_interaction": true
+      },
+      "order": 24,
+      "mode": 0,
+      "properties": {
+        "fontSize": 200,
+        "fontFamily": "Arial",
+        "fontColor": "#ffff00",
+        "textAlign": "left",
+        "backgroundColor": "transparent",
+        "padding": 0,
+        "borderRadius": 0,
+        "widget_ue_connectable": {},
+        "ue_properties": {
+          "widget_ue_connectable": {},
+          "input_ue_unconnectable": {},
+          "version": "7.5.2"
+        },
+        "angle": 0
+      },
+      "inputs": [],
+      "outputs": [],
+      "title": "商汤图片全流程工作流",
+      "color": "#fff0",
+      "bgcolor": "#fff0"
+    },
+    {
+      "id": 141,
+      "type": "Label (rgthree)",
+      "pos": [
+        -742.3394769785565,
+        -200.8267822265625
+      ],
+      "size": [
+        5009.326171875,
+        150
+      ],
+      "flags": {
+        "allow_interaction": true
+      },
+      "order": 25,
+      "mode": 0,
+      "properties": {
+        "fontSize": 150,
+        "fontFamily": "Arial",
+        "fontColor": "#ffffff",
+        "textAlign": "left",
+        "backgroundColor": "transparent",
+        "padding": 0,
+        "borderRadius": 0,
+        "widget_ue_connectable": {},
+        "ue_properties": {
+          "widget_ue_connectable": {},
+          "input_ue_unconnectable": {},
+          "version": "7.5.2"
+        },
+        "angle": 0
+      },
+      "inputs": [],
+      "outputs": [],
+      "title": "交流/定制工作流加微信：LR2306735356（请备注来意：交流/定制、商务）",
+      "color": "#fff0",
+      "bgcolor": "#fff0"
+    }
+  ],
+  "links": [
+    [
+      1,
+      1,
+      0,
+      2,
+      0,
+      "MODEL"
+    ],
+    [
+      23,
+      4,
+      0,
+      25,
+      0,
+      "MODEL"
+    ],
+    [
+      30,
+      25,
+      0,
+      26,
+      0,
+      "LATENT"
+    ],
+    [
+      31,
+      1,
+      2,
+      26,
+      1,
+      "VAE"
+    ],
+    [
+      73,
+      52,
+      0,
+      53,
+      0,
+      "IMAGE"
+    ],
+    [
+      88,
+      92,
+      0,
+      66,
+      0,
+      "INT"
+    ],
+    [
+      89,
+      93,
+      0,
+      66,
+      1,
+      "INT"
+    ],
+    [
+      93,
+      4,
+      0,
+      68,
+      0,
+      "MODEL"
+    ],
+    [
+      100,
+      68,
+      0,
+      69,
+      0,
+      "LATENT"
+    ],
+    [
+      101,
+      1,
+      2,
+      69,
+      1,
+      "VAE"
+    ],
+    [
+      149,
+      95,
+      0,
+      24,
+      0,
+      "INT"
+    ],
+    [
+      150,
+      95,
+      1,
+      24,
+      1,
+      "INT"
+    ],
+    [
+      159,
+      103,
+      4,
+      104,
+      0,
+      "*"
+    ],
+    [
+      160,
+      103,
+      4,
+      105,
+      0,
+      "*"
+    ],
+    [
+      161,
+      103,
+      4,
+      106,
+      0,
+      "*"
+    ],
+    [
+      170,
+      4,
+      0,
+      110,
+      0,
+      "MODEL"
+    ],
+    [
+      185,
+      113,
+      0,
+      114,
+      0,
+      "*"
+    ],
+    [
+      186,
+      113,
+      0,
+      115,
+      0,
+      "*"
+    ],
+    [
+      187,
+      1,
+      1,
+      116,
+      0,
+      "CLIP"
+    ],
+    [
+      188,
+      114,
+      0,
+      116,
+      1,
+      "*"
+    ],
+    [
+      189,
+      115,
+      0,
+      116,
+      2,
+      "*"
+    ],
+    [
+      193,
+      117,
+      0,
+      45,
+      0,
+      "IMAGE"
+    ],
+    [
+      198,
+      120,
+      4,
+      121,
+      0,
+      "*"
+    ],
+    [
+      199,
+      120,
+      4,
+      122,
+      0,
+      "*"
+    ],
+    [
+      200,
+      120,
+      4,
+      123,
+      0,
+      "*"
+    ],
+    [
+      209,
+      4,
+      0,
+      127,
+      0,
+      "MODEL"
+    ],
+    [
+      224,
+      130,
+      0,
+      131,
+      0,
+      "*"
+    ],
+    [
+      225,
+      130,
+      0,
+      132,
+      0,
+      "*"
+    ],
+    [
+      226,
+      1,
+      1,
+      133,
+      0,
+      "CLIP"
+    ],
+    [
+      227,
+      131,
+      0,
+      133,
+      1,
+      "*"
+    ],
+    [
+      228,
+      132,
+      0,
+      133,
+      2,
+      "*"
+    ],
+    [
+      232,
+      134,
+      0,
+      88,
+      0,
+      "IMAGE"
+    ],
+    [
+      233,
+      137,
+      0,
+      138,
+      0,
+      "IMAGE"
+    ],
+    [
+      71,
+      46,
+      0,
+      51,
+      0,
+      "IMAGE"
+    ],
+    [
+      72,
+      51,
+      0,
+      52,
+      0,
+      "*"
+    ],
+    [
+      85,
+      62,
+      0,
+      64,
+      0,
+      "CONDITIONING"
+    ],
+    [
+      86,
+      63,
+      0,
+      64,
+      1,
+      "CONDITIONING"
+    ],
+    [
+      87,
+      52,
+      0,
+      64,
+      3,
+      "IMAGE"
+    ],
+    [
+      236,
+      47,
+      0,
+      64,
+      4,
+      "IMAGE"
+    ],
+    [
+      156,
+      100,
+      0,
+      102,
+      1,
+      "CONDITIONING"
+    ],
+    [
+      157,
+      100,
+      1,
+      102,
+      2,
+      "CONDITIONING"
+    ],
+    [
+      158,
+      102,
+      0,
+      103,
+      3,
+      "*"
+    ],
+    [
+      164,
+      104,
+      0,
+      108,
+      0,
+      "*"
+    ],
+    [
+      167,
+      107,
+      0,
+      108,
+      2,
+      "*"
+    ],
+    [
+      165,
+      1,
+      1,
+      108,
+      4,
+      "CLIP"
+    ],
+    [
+      166,
+      105,
+      0,
+      108,
+      5,
+      "*"
+    ],
+    [
+      168,
+      103,
+      0,
+      109,
+      2,
+      "INT"
+    ],
+    [
+      169,
+      101,
+      0,
+      109,
+      3,
+      "INT"
+    ],
+    [
+      179,
+      108,
+      0,
+      112,
+      1,
+      "CONDITIONING"
+    ],
+    [
+      180,
+      108,
+      2,
+      112,
+      2,
+      "CONDITIONING"
+    ],
+    [
+      181,
+      111,
+      0,
+      112,
+      3,
+      "LATENT"
+    ],
+    [
+      182,
+      112,
+      0,
+      113,
+      1,
+      "*"
+    ],
+    [
+      183,
+      112,
+      0,
+      113,
+      2,
+      "*"
+    ],
+    [
+      184,
+      108,
+      1,
+      113,
+      4,
+      "STRING"
+    ],
+    [
+      195,
+      64,
+      0,
+      119,
+      1,
+      "CONDITIONING"
+    ],
+    [
+      196,
+      64,
+      1,
+      119,
+      2,
+      "CONDITIONING"
+    ],
+    [
+      197,
+      119,
+      0,
+      120,
+      3,
+      "*"
+    ],
+    [
+      203,
+      121,
+      0,
+      125,
+      0,
+      "*"
+    ],
+    [
+      206,
+      124,
+      0,
+      125,
+      2,
+      "*"
+    ],
+    [
+      204,
+      1,
+      1,
+      125,
+      4,
+      "CLIP"
+    ],
+    [
+      205,
+      122,
+      0,
+      125,
+      5,
+      "*"
+    ],
+    [
+      207,
+      120,
+      0,
+      126,
+      2,
+      "INT"
+    ],
+    [
+      208,
+      118,
+      0,
+      126,
+      3,
+      "INT"
+    ],
+    [
+      218,
+      125,
+      0,
+      129,
+      1,
+      "CONDITIONING"
+    ],
+    [
+      219,
+      125,
+      2,
+      129,
+      2,
+      "CONDITIONING"
+    ],
+    [
+      220,
+      128,
+      0,
+      129,
+      3,
+      "LATENT"
+    ],
+    [
+      221,
+      129,
+      0,
+      130,
+      1,
+      "*"
+    ],
+    [
+      222,
+      129,
+      0,
+      130,
+      2,
+      "*"
+    ],
+    [
+      223,
+      125,
+      1,
+      130,
+      4,
+      "STRING"
+    ],
+    [
+      2,
+      1,
+      0,
+      4,
+      1,
+      "MODEL"
+    ],
+    [
+      3,
+      2,
+      0,
+      4,
+      2,
+      "MODEL"
+    ],
+    [
+      4,
+      3,
+      0,
+      4,
+      0,
+      "BOOLEAN"
+    ],
+    [
+      5,
+      5,
+      0,
+      7,
+      1,
+      "INT"
+    ],
+    [
+      6,
+      6,
+      0,
+      7,
+      2,
+      "INT"
+    ],
+    [
+      7,
+      3,
+      0,
+      7,
+      0,
+      "BOOLEAN"
+    ],
+    [
+      8,
+      8,
+      0,
+      10,
+      1,
+      "FLOAT"
+    ],
+    [
+      9,
+      9,
+      0,
+      10,
+      2,
+      "FLOAT"
+    ],
+    [
+      10,
+      3,
+      0,
+      10,
+      0,
+      "BOOLEAN"
+    ],
+    [
+      18,
+      1,
+      1,
+      20,
+      1,
+      "CLIP"
+    ],
+    [
+      20,
+      1,
+      1,
+      21,
+      1,
+      "CLIP"
+    ],
+    [
+      24,
+      20,
+      0,
+      25,
+      6,
+      "CONDITIONING"
+    ],
+    [
+      25,
+      21,
+      0,
+      25,
+      7,
+      "CONDITIONING"
+    ],
+    [
+      26,
+      24,
+      0,
+      25,
+      8,
+      "LATENT"
+    ],
+    [
+      155,
+      101,
+      0,
+      25,
+      1,
+      "INT"
+    ],
+    [
+      28,
+      7,
+      0,
+      25,
+      2,
+      "INT"
+    ],
+    [
+      29,
+      10,
+      0,
+      25,
+      3,
+      "FLOAT"
+    ],
+    [
+      82,
+      1,
+      1,
+      62,
+      1,
+      "CLIP"
+    ],
+    [
+      84,
+      1,
+      1,
+      63,
+      1,
+      "CLIP"
+    ],
+    [
+      94,
+      67,
+      0,
+      68,
+      6,
+      "CONDITIONING"
+    ],
+    [
+      95,
+      67,
+      2,
+      68,
+      7,
+      "CONDITIONING"
+    ],
+    [
+      96,
+      66,
+      0,
+      68,
+      8,
+      "LATENT"
+    ],
+    [
+      194,
+      118,
+      0,
+      68,
+      1,
+      "INT"
+    ],
+    [
+      98,
+      7,
+      0,
+      68,
+      2,
+      "INT"
+    ],
+    [
+      99,
+      10,
+      0,
+      68,
+      3,
+      "FLOAT"
+    ],
+    [
+      141,
+      53,
+      0,
+      92,
+      1,
+      "INT"
+    ],
+    [
+      151,
+      95,
+      0,
+      92,
+      2,
+      "INT"
+    ],
+    [
+      143,
+      89,
+      0,
+      92,
+      0,
+      "BOOLEAN"
+    ],
+    [
+      144,
+      53,
+      1,
+      93,
+      1,
+      "INT"
+    ],
+    [
+      152,
+      95,
+      1,
+      93,
+      2,
+      "INT"
+    ],
+    [
+      146,
+      89,
+      0,
+      93,
+      0,
+      "BOOLEAN"
+    ],
+    [
+      162,
+      106,
+      0,
+      107,
+      1,
+      "*"
+    ],
+    [
+      163,
+      103,
+      1,
+      107,
+      0,
+      "BOOLEAN"
+    ],
+    [
+      171,
+      108,
+      0,
+      110,
+      6,
+      "CONDITIONING"
+    ],
+    [
+      172,
+      108,
+      2,
+      110,
+      7,
+      "CONDITIONING"
+    ],
+    [
+      173,
+      24,
+      0,
+      110,
+      8,
+      "LATENT"
+    ],
+    [
+      174,
+      109,
+      1,
+      110,
+      1,
+      "INT"
+    ],
+    [
+      175,
+      7,
+      0,
+      110,
+      2,
+      "INT"
+    ],
+    [
+      176,
+      10,
+      0,
+      110,
+      3,
+      "FLOAT"
+    ],
+    [
+      177,
+      110,
+      0,
+      111,
+      2,
+      "LATENT"
+    ],
+    [
+      178,
+      108,
+      3,
+      111,
+      0,
+      "BOOLEAN"
+    ],
+    [
+      190,
+      26,
+      0,
+      117,
+      1,
+      "IMAGE"
+    ],
+    [
+      191,
+      116,
+      1,
+      117,
+      2,
+      "IMAGE"
+    ],
+    [
+      192,
+      98,
+      0,
+      117,
+      0,
+      "BOOLEAN"
+    ],
+    [
+      201,
+      123,
+      0,
+      124,
+      1,
+      "*"
+    ],
+    [
+      202,
+      120,
+      1,
+      124,
+      0,
+      "BOOLEAN"
+    ],
+    [
+      210,
+      125,
+      0,
+      127,
+      6,
+      "CONDITIONING"
+    ],
+    [
+      211,
+      125,
+      2,
+      127,
+      7,
+      "CONDITIONING"
+    ],
+    [
+      212,
+      66,
+      0,
+      127,
+      8,
+      "LATENT"
+    ],
+    [
+      213,
+      126,
+      1,
+      127,
+      1,
+      "INT"
+    ],
+    [
+      214,
+      7,
+      0,
+      127,
+      2,
+      "INT"
+    ],
+    [
+      215,
+      10,
+      0,
+      127,
+      3,
+      "FLOAT"
+    ],
+    [
+      216,
+      127,
+      0,
+      128,
+      2,
+      "LATENT"
+    ],
+    [
+      217,
+      125,
+      3,
+      128,
+      0,
+      "BOOLEAN"
+    ],
+    [
+      229,
+      69,
+      0,
+      134,
+      1,
+      "IMAGE"
+    ],
+    [
+      230,
+      133,
+      1,
+      134,
+      2,
+      "IMAGE"
+    ],
+    [
+      231,
+      99,
+      0,
+      134,
+      0,
+      "BOOLEAN"
+    ],
+    [
+      235,
+      46,
+      0,
+      137,
+      1,
+      "IMAGE"
+    ],
+    [
+      234,
+      88,
+      1,
+      137,
+      4,
+      "IMAGE"
+    ],
+    [
+      153,
+      20,
+      0,
+      100,
+      0,
+      "CONDITIONING"
+    ],
+    [
+      154,
+      21,
+      0,
+      100,
+      1,
+      "CONDITIONING"
+    ],
+    [
+      90,
+      64,
+      0,
+      67,
+      0,
+      "CONDITIONING"
+    ],
+    [
+      91,
+      1,
+      1,
+      67,
+      3,
+      "CLIP"
+    ],
+    [
+      92,
+      64,
+      1,
+      67,
+      4,
+      "CONDITIONING"
+    ]
+  ],
+  "groups": [
+    {
+      "id": 1,
+      "title": "01  模型加载（常开）",
+      "bounding": [
+        0,
+        0,
+        535,
+        425
+      ],
+      "color": "#41678a",
+      "flags": {}
+    },
+    {
+      "id": 2,
+      "title": "02  Turbo 与共享尺寸（常开）",
+      "bounding": [
+        565,
+        0,
+        1050,
+        425
+      ],
+      "color": "#41678a",
+      "flags": {}
+    },
+    {
+      "id": 3,
+      "title": "总控面板与功能开关（常开）",
+      "bounding": [
+        1635,
+        0,
+        1425,
+        425
+      ],
+      "color": "#763c3c",
+      "flags": {}
+    },
+    {
+      "id": 4,
+      "title": "MODE_01 | 文生图",
+      "bounding": [
+        0,
+        470,
+        3060,
+        1290
+      ],
+      "color": "#437b61",
+      "flags": {}
+    },
+    {
+      "id": 5,
+      "title": "MODE_02 | 图像编辑 · 多图参考",
+      "bounding": [
+        0,
+        1780,
+        3481.473929022796,
+        1804.0491365819494
+      ],
+      "color": "#8b704c",
+      "flags": {}
+    }
+  ],
+  "config": {},
+  "extra": {
+    "links_added_by_ue": [],
+    "KKvideo_latentpreview": false,
+    "0246.VERSION": [
+      0,
+      0,
+      4
+    ],
+    "VHS_latentpreview": false,
+    "ds": {
+      "scale": 0.17349448024329006,
+      "offset": [
+        2932.216126378023,
+        1008.2100170161106
+      ]
+    },
+    "VHS_KeepIntermediate": true,
+    "ue_links": [],
+    "KKvideo_latentpreviewrate": 0,
+    "VHS_MetadataImage": true,
+    "pixaromaGroups": [],
+    "VHS_latentpreviewrate": 0,
+    "frontendVersion": "1.61.17",
+    "linkPresentation": {
+      "2": {
+        "hidden": true,
+        "label": "MODEL"
+      },
+      "3": {
+        "hidden": true,
+        "label": "MODEL"
+      },
+      "4": {
+        "hidden": true
+      },
+      "5": {
+        "hidden": true
+      },
+      "6": {
+        "hidden": true
+      },
+      "7": {
+        "hidden": true
+      },
+      "8": {
+        "hidden": true
+      },
+      "9": {
+        "hidden": true
+      },
+      "10": {
+        "hidden": true
+      },
+      "18": {
+        "hidden": true,
+        "label": "CLIP"
+      },
+      "20": {
+        "hidden": true,
+        "label": "CLIP"
+      },
+      "23": {
+        "hidden": true,
+        "label": "output"
+      },
+      "24": {
+        "hidden": true
+      },
+      "25": {
+        "hidden": true
+      },
+      "26": {
+        "hidden": true
+      },
+      "28": {
+        "hidden": true,
+        "label": "output"
+      },
+      "29": {
+        "hidden": true,
+        "label": "output"
+      },
+      "30": {
+        "hidden": true
+      },
+      "31": {
+        "hidden": true,
+        "label": "VAE"
+      },
+      "71": {
+        "hidden": true
+      },
+      "72": {
+        "hidden": true
+      },
+      "73": {
+        "hidden": true
+      },
+      "82": {
+        "hidden": true,
+        "label": "CLIP"
+      },
+      "84": {
+        "hidden": true,
+        "label": "CLIP"
+      },
+      "85": {
+        "hidden": true
+      },
+      "86": {
+        "hidden": true
+      },
+      "87": {
+        "hidden": true
+      },
+      "88": {
+        "hidden": true
+      },
+      "89": {
+        "hidden": true
+      },
+      "90": {
+        "hidden": true
+      },
+      "91": {
+        "hidden": true,
+        "label": "CLIP"
+      },
+      "92": {
+        "hidden": true
+      },
+      "93": {
+        "hidden": true,
+        "label": "output"
+      },
+      "94": {
+        "hidden": true
+      },
+      "95": {
+        "hidden": true
+      },
+      "96": {
+        "hidden": true
+      },
+      "98": {
+        "hidden": true,
+        "label": "output"
+      },
+      "99": {
+        "hidden": true,
+        "label": "output"
+      },
+      "100": {
+        "hidden": true
+      },
+      "101": {
+        "hidden": true,
+        "label": "VAE"
+      },
+      "141": {
+        "hidden": true
+      },
+      "143": {
+        "hidden": true
+      },
+      "144": {
+        "hidden": true
+      },
+      "146": {
+        "hidden": true
+      },
+      "149": {
+        "hidden": true,
+        "label": "width"
+      },
+      "150": {
+        "hidden": true,
+        "label": "height"
+      },
+      "151": {
+        "hidden": true,
+        "label": "width"
+      },
+      "152": {
+        "hidden": true,
+        "label": "height"
+      },
+      "153": {
+        "hidden": true
+      },
+      "154": {
+        "hidden": true
+      },
+      "155": {
+        "hidden": true
+      },
+      "156": {
+        "hidden": true
+      },
+      "157": {
+        "hidden": true
+      },
+      "158": {
+        "hidden": true
+      },
+      "159": {
+        "hidden": true
+      },
+      "160": {
+        "hidden": true
+      },
+      "161": {
+        "hidden": true
+      },
+      "162": {
+        "hidden": true
+      },
+      "163": {
+        "hidden": true
+      },
+      "164": {
+        "hidden": true
+      },
+      "165": {
+        "hidden": true,
+        "label": "CLIP"
+      },
+      "166": {
+        "hidden": true
+      },
+      "167": {
+        "hidden": true
+      },
+      "168": {
+        "hidden": true
+      },
+      "169": {
+        "hidden": true
+      },
+      "170": {
+        "hidden": true,
+        "label": "output"
+      },
+      "171": {
+        "hidden": true
+      },
+      "172": {
+        "hidden": true
+      },
+      "173": {
+        "hidden": true
+      },
+      "174": {
+        "hidden": true
+      },
+      "175": {
+        "hidden": true,
+        "label": "output"
+      },
+      "176": {
+        "hidden": true,
+        "label": "output"
+      },
+      "177": {
+        "hidden": true
+      },
+      "178": {
+        "hidden": true
+      },
+      "179": {
+        "hidden": true
+      },
+      "180": {
+        "hidden": true
+      },
+      "181": {
+        "hidden": true
+      },
+      "182": {
+        "hidden": true
+      },
+      "183": {
+        "hidden": true
+      },
+      "184": {
+        "hidden": true
+      },
+      "185": {
+        "hidden": true
+      },
+      "186": {
+        "hidden": true
+      },
+      "187": {
+        "hidden": true,
+        "label": "CLIP"
+      },
+      "188": {
+        "hidden": true
+      },
+      "189": {
+        "hidden": true
+      },
+      "190": {
+        "hidden": true
+      },
+      "191": {
+        "hidden": true
+      },
+      "192": {
+        "hidden": true,
+        "label": "BOOLEAN"
+      },
+      "193": {
+        "hidden": true
+      },
+      "194": {
+        "hidden": true
+      },
+      "195": {
+        "hidden": true
+      },
+      "196": {
+        "hidden": true
+      },
+      "197": {
+        "hidden": true
+      },
+      "198": {
+        "hidden": true
+      },
+      "199": {
+        "hidden": true
+      },
+      "200": {
+        "hidden": true
+      },
+      "201": {
+        "hidden": true
+      },
+      "202": {
+        "hidden": true
+      },
+      "203": {
+        "hidden": true
+      },
+      "204": {
+        "hidden": true,
+        "label": "CLIP"
+      },
+      "205": {
+        "hidden": true
+      },
+      "206": {
+        "hidden": true
+      },
+      "207": {
+        "hidden": true
+      },
+      "208": {
+        "hidden": true
+      },
+      "209": {
+        "hidden": true,
+        "label": "output"
+      },
+      "210": {
+        "hidden": true
+      },
+      "211": {
+        "hidden": true
+      },
+      "212": {
+        "hidden": true
+      },
+      "213": {
+        "hidden": true
+      },
+      "214": {
+        "hidden": true,
+        "label": "output"
+      },
+      "215": {
+        "hidden": true,
+        "label": "output"
+      },
+      "216": {
+        "hidden": true
+      },
+      "217": {
+        "hidden": true
+      },
+      "218": {
+        "hidden": true
+      },
+      "219": {
+        "hidden": true
+      },
+      "220": {
+        "hidden": true
+      },
+      "221": {
+        "hidden": true
+      },
+      "222": {
+        "hidden": true
+      },
+      "223": {
+        "hidden": true
+      },
+      "224": {
+        "hidden": true
+      },
+      "225": {
+        "hidden": true
+      },
+      "226": {
+        "hidden": true,
+        "label": "CLIP"
+      },
+      "227": {
+        "hidden": true
+      },
+      "228": {
+        "hidden": true
+      },
+      "229": {
+        "hidden": true
+      },
+      "230": {
+        "hidden": true
+      },
+      "231": {
+        "hidden": true,
+        "label": "BOOLEAN"
+      },
+      "232": {
+        "hidden": true
+      },
+      "234": {
+        "hidden": true
+      },
+      "235": {
+        "hidden": true
+      },
+      "236": {
+        "hidden": true
+      }
+    }
+  },
+  "version": 0.4
+}
